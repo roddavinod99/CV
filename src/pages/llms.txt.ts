@@ -44,8 +44,8 @@ export function GET() {
 
 ## Other websites by ${person.name}
 
-- [DevStackIO](${otherSites[0]}): blog on developer tools, AI, cloud and DevOps
-- [DevStackIO Tools](${otherSites[1]}): free client-side developer tools
+- [DevStackIO](${otherSites[0] ?? 'https://www.devstackio.com/'}): blog on developer tools, AI, cloud and DevOps
+- [DevStackIO Tools](${otherSites[1] ?? 'https://tools.devstackio.com/'}): free client-side developer tools
 `;
 
   return new Response(md, { headers: { 'content-type': 'text/plain' } });

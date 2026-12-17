@@ -41,9 +41,6 @@ const skillIcons: Record<string, string> = {
   pageKind="home"
   dateModified={dateModified}
 >
-  <!-- Skip link targeting #main (BaseLayout <main id="main">) -->
-  <a id="skip-target" href="#main" class="skip-link">Skip to main content</a>
-
   <!-- Hero -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-inner">
@@ -77,6 +74,8 @@ const skillIcons: Record<string, string> = {
             formats={['avif', 'webp']}
             widths={[260, 360, 520]}
             sizes="(max-width: 560px) 180px, (max-width: 900px) 220px, 260px"
+            width={260}
+            height={260}
             alt="Portrait of Vinod Kumar Rodda"
             loading="eager"
             fetchpriority="high"

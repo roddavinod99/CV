@@ -42,20 +42,56 @@
 .brand-text span { color: var(--muted); font-size: 0.78rem; }
 .site-nav { display: flex; align-items: center; gap: 1.4rem; }
 .site-nav a.nav-link {
-  color: var(--mist);
+  color: #fff;
   text-decoration: none;
   font-size: 0.92rem;
   font-weight: 500;
-  opacity: 0.85;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, text-shadow 0.2s ease;
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
   min-height: 44px;
+  line-height: 1;
+  padding: 0.35rem 0.6rem;
 }
-.site-nav a.nav-link:hover {
+.site-nav a.nav-link:hover,
+.site-nav a.nav-link:focus-visible {
   opacity: 1;
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  text-shadow: 0 0 6px rgba(221, 230, 237, 0.6);
+}
+
+/* Responsive header: stack on narrow screens so nav links don't
+   intercept taps on the share/theme-toggle buttons. */
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+  .brand {
+    justify-content: center;
+    order: 1;
+  }
+  .site-nav {
+    order: 2;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem 1.2rem;
+    border-top: 1px solid rgba(221, 230, 237, 0.16);
+    padding-top: 0.5rem;
+  }
+  .site-nav a.nav-link {
+    min-height: 48px;
+    justify-content: center;
+  }
+  #share-popover-trigger,
+  #theme-toggle {
+    order: 3;
+    margin-top: 0.25rem;
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
 
 /* Buttons */
@@ -139,7 +175,9 @@
   transition: background 0.2s ease;
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
   min-height: 44px;
+  line-height: 1;
 }
 .hero-socials a:hover { background: rgba(221, 230, 237, 0.14); }
 .hero-socials svg { width: 15px; height: 15px; }
@@ -496,7 +534,16 @@ section[id] { scroll-margin-top: 4.5rem; }
   font-size: 0.92rem;
 }
 .info-row:first-of-type { border-top: none; }
-.info-row a { color: #fff; font-weight: 600; }
+.info-row a {
+  color: #fff;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  line-height: 1;
+  padding: 0.45rem 0.6rem;
+}
 .form-card {
   background: #fff;
   border: 1px solid var(--line);
