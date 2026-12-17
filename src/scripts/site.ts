@@ -195,6 +195,7 @@ document.addEventListener('click', (event: MouseEvent) => {
     }
     case 'print-resume': {
       track('print_resume');
+      window.print();
       break;
     }
     default: {

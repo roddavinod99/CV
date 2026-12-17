@@ -1,0 +1,226 @@
+---
+import { person } from '../data/person';
+import { withBase } from '../lib/urls';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareMenu from '../components/ShareMenu.astro';
+
+const dateModified = new Date().toISOString();
+const resumePdf = withBase('/Vinod_Kumar_Rodda_Quality_Analyst_Resume.pdf');
+const qrImage = withBase('/Image/qr-portfolio.png');
+---
+
+<BaseLayout
+  title="Resume - Vinod Kumar Rodda, Quality Analyst"
+  description="Resume of Vinod Kumar Rodda, Quality Analyst with 3+ years in call monitoring, quality auditing and performance coaching. Download available."
+  canonicalPath="/resume.html"
+  pageKind="subpage"
+  dateModified={dateModified}
+>
+  <!-- Skip link targeting #main (BaseLayout <main id="main">) -->
+  <a id="skip-target" href="#main" class="skip-link">Skip to main content</a>
+
+  <style>
+    /* Print rules ported from archive resume.html */
+    .resume { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .resume-sheet {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      padding: 2.5rem 2.5rem;
+    }
+    .resume-head {
+      text-align: center;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .resume-head h1 {
+      font-family: var(--font-display);
+      color: var(--navy);
+      font-size: 1.9rem;
+    }
+    .resume-head p { font-size: 0.88rem; color: var(--slate); }
+    .resume-head a { color: var(--slate); font-weight: 600; }
+    .resume h2 {
+      font-family: var(--font-display);
+      color: var(--navy);
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.3rem;
+      margin: 1.6rem 0 0.7rem;
+    }
+    .resume ul { margin-left: 1.2rem; font-size: 0.92rem; }
+    .resume li { margin-bottom: 0.35rem; }
+    .resume p { font-size: 0.92rem; }
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    .job-head strong { color: var(--navy); font-size: 0.98rem; }
+    .job-head span { font-size: 0.84rem; color: var(--slate); font-weight: 600; }
+    .job-head-spaced { margin-top: 1rem; }
+    .job-sub {
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--slate);
+      margin-bottom: 0.4rem;
+    }
+    .resume-actions {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .print-only { display: none; }
+
+    @media print {
+      .resume-actions,
+      .site-header,
+      footer { display: none !important; }
+      .resume { padding: 0; }
+      .resume-sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .print-only { display: block; }
+    }
+  </style>
+
+  <div class="resume" id="main">
+    <div class="resume-actions">
+      <button
+        class="btn btn-slate"
+        type="button"
+        id="print-resume"
+        data-print-resume
+      >
+        Print / Save as PDF
+      </button>
+      <a class="btn btn-outline" href={withBase('/')}>Back to Portfolio</a>
+      <ShareMenu label="Share" id="share-resume" />
+    </div>
+
+    <!-- Print-only QR block (asset lands in Task 8; referenced via withBase) -->
+    <div class="print-only">
+      <img
+        src={qrImage}
+        alt="QR code to portfolio"
+        width="120"
+        height="120"
+      />
+    </div>
+
+    <div class="resume-sheet">
+      <div class="resume-head">
+        <h1>Vinod Kumar Rodda</h1>
+        <p>
+          {person.addressDisplay} -{' '}
+          <a href={person.phoneHref}>{person.phoneDisplay}</a> -{' '}
+          <a href={`mailto:${person.email}`}>{person.email}</a> -{' '}
+          <a href={`mailto:${person.workEmail}`}>{person.workEmail}</a> -{' '}
+          <a
+            href={person.linkedinUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            LinkedIn
+          </a> -{' '}
+          <a href={person.githubUrl} target="_blank" rel="noopener">
+            GitHub
+          </a>
+        </p>
+      </div>
+
+      <h2>PROFESSIONAL SUMMARY</h2>
+      <p>{person.description}</p>
+
+      <h2>PROFESSIONAL EXPERIENCE</h2>
+      {person.experience.map((job) => (
+        <div class="timeline-item">
+          <div class="timeline-card">
+            <div class="job-head">
+              <strong>{job.title}</strong>
+              <span>{job.period}</span>
+            </div>
+            <div class="job-sub">
+              {job.company}, {job.location}
+            </div>
+            <ul>
+              {job.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+
+      <h2>TECHNICAL SKILLS &amp; QUALITY METRICS</h2>
+      <ul>
+        <li>
+          <strong>Quality Tools:</strong> Ameyo, Quality Audit Frameworks, Call
+          Calibration, Verint (familiar)
+        </li>
+        <li>
+          <strong>Metrics:</strong> CSAT, AHT, FCR, QA Scorecards
+        </li>
+        <li>
+          <strong>Data &amp; Analytics:</strong> Microsoft Excel (Advanced),
+          Google Sheets, IMPORTRANGE, KPI Dashboard Development
+        </li>
+        <li>
+          <strong>Methodologies:</strong> Root Cause Analysis (RCA), Process
+          Improvement, Quality Framework Implementation
+        </li>
+        <li>
+          <strong>Core Competencies:</strong> Quality Assurance, Call Quality
+          Auditing, Agent Coaching, Performance Management, Compliance
+          Monitoring
+        </li>
+      </ul>
+
+      <h2>KEY ACHIEVEMENTS</h2>
+      <ul>
+        <li>
+          Developed automated quality KPI dashboard integrating multiple data
+          sources, reducing manual reporting time by 60%
+        </li>
+        <li>
+          Maintained 95%+ audit accuracy while processing 30+ daily quality
+          evaluations across multiple client programs
+        </li>
+        <li>
+          Successfully reduced average case handling time through process
+          optimization and elimination of redundant workflows
+        </li>
+      </ul>
+
+      <h2>EDUCATION</h2>
+      <ul>
+        {person.education.map((edu) => (
+          <li>
+            <strong>{edu.institution}</strong> - {edu.description}
+            <em> ({edu.period})</em>
+          </li>
+        ))}
+      </ul>
+
+      <h2>ADDITIONAL INFORMATION</h2>
+      <p>
+        <strong>Languages:</strong> English (Fluent), Hindi (Fluent), Telugu
+        (Native)
+      </p>
+      <p>
+        <strong>Download:</strong>{' '}
+        <a href={resumePdf} download>
+          Vinod_Kumar_Rodda_Quality_Analyst_Resume.pdf
+        </a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>
