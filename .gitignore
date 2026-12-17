@@ -17,3 +17,8 @@ Desktop.ini
 .idea/
 *.swp
 *~
+
+# Astro / Node build artefacts
+node_modules/
+dist/
+.astro/
