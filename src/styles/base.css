@@ -1,0 +1,103 @@
+/* -------------------------------------------------
+   Base / element styles
+   Ported from archive/pre-rebuild-2026-12-17 style.css (Phase-1+2).
+-------------------------------------------------- */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--body-text);
+  background: var(--mist-soft);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--mist);
+  color: var(--navy);
+  font-weight: 700;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0 0 12px 12px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus-visible { top: 0; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Popover panel: fixed positioning, anchored via CSS anchor positioning where
+   supported, with the existing absolute fallback inside a position:relative
+   wrapper. */
+[popover] {
+  position: fixed;
+  inset: auto;
+}
+
+/* Focus visibility (slate-dark on light = 7.42:1; mist on dark surfaces) */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--slate-dark);
+  outline-offset: 2px;
+}
+[data-theme='dark'] a:focus-visible,
+[data-theme='dark'] button:focus-visible,
+[data-theme='dark'] summary:focus-visible {
+  outline-color: var(--mist);
+}
+
+.site-header a:focus-visible,
+.hero a:focus-visible,
+.hero summary:focus-visible,
+.info-card a:focus-visible,
+footer a:focus-visible {
+  outline-color: var(--mist);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Print: one clean page-ready document */
+@media print {
+  .site-header, .skip-link, .hero-actions, .hero-socials, .profile-chips,
+  .form-card, .footer-inner div:last-child { display: none !important; }
+  .hero { background: none; }
+  .hero-inner { grid-template-columns: 1fr; padding: 0 0 1rem; }
+  .hero h1 { color: var(--navy); font-size: 2rem; }
+  .hero h1 .accent { color: var(--slate); }
+  .hero-role, .hero-desc { color: var(--body-text); }
+  .hero-badge { background: none; border-color: var(--line); color: var(--slate); }
+  .profile-card { box-shadow: none; border: 1px solid var(--line); }
+  .stats { margin-top: 1rem; }
+  .section { padding-top: 1.5rem; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .card, .timeline-card, .info-card { break-inside: avoid; box-shadow: none; }
+  footer { background: none; color: var(--body-text); margin-top: 1.5rem; }
+  .footer-bottom { border-top: 1px solid var(--line); }
+  a { text-decoration: none; }
+}
