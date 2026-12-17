@@ -1,0 +1,45 @@
+---
+import { withBase } from '../lib/urls';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const dateModified = new Date().toISOString();
+const resumePdf = withBase('/Vinod_Kumar_Rodda_Quality_Analyst_Resume.pdf');
+---
+
+<BaseLayout
+  title="Page not found - Vinod Kumar Rodda"
+  description="The page you are looking for does not exist. Go home, contact, or download the resume."
+  canonicalPath="/404.html"
+  pageKind="subpage"
+  noindex
+  dateModified={dateModified}
+>
+  <!-- Skip link targeting #main (BaseLayout <main id="main">) -->
+  <a id="skip-target" href="#main" class="skip-link">Skip to main content</a>
+
+  <section class="section" aria-labelledby="not-found-title">
+    <span class="eyebrow">Not found</span>
+    <h1 id="not-found-title">Page not found</h1>
+    <p class="lede">
+      Sorry, we can&rsquo;t find that page. Here are some places to go from here:
+    </p>
+    <div class="card">
+      <div class="not-found-code">404</div>
+      <p>
+        The page you requested doesn&rsquo;t exist (or has moved). Pick a link
+        below to keep browsing:
+      </p>
+      <div class="contact-actions" style="margin-top: 1rem;">
+        <a class="btn btn-primary" href={withBase('/')}>
+          Go home
+        </a>
+        <a class="btn btn-outline" href={withBase('/contact.html')}>
+          Contact me
+        </a>
+        <a class="btn btn-outline" href={resumePdf} download>
+          Download resume PDF
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

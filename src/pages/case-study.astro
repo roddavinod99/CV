@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareMenu from '../components/ShareMenu.astro';
+
+const dateModified = new Date().toISOString();
+---
+
+<BaseLayout
+  title="Case study: Cutting manual reporting 60% - Vinod Kumar Rodda"
+  description="Case study: how a quality KPI dashboard in Excel and Google Sheets cut manual reporting by 60% while maintaining 95%+ audit accuracy across 30+ daily audits in Ameyo."
+  canonicalPath="/case-study.html"
+  pageKind="subpage"
+  dateModified={dateModified}
+>
+  <!-- Skip link targeting #main (BaseLayout <main id="main">) -->
+  <a id="skip-target" href="#main" class="skip-link">Skip to main content</a>
+
+  <style>
+    .bar-chart { height: 30px; background: var(--mist-soft); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 0.5rem; }
+    .bar-fill { height: 100%; background: var(--slate); width: 60%; }
+    .bar-label { font-size: 0.85rem; color: var(--slate-dark); font-weight: 700; margin-top: 0.25rem; }
+  </style>
+
+  <section class="section" id="problem" aria-labelledby="problem-title">
+    <span class="eyebrow">Case study</span>
+    <h1 id="problem-title">Cutting manual reporting by 60%</h1>
+    <h2 id="problem-subtitle">Problem</h2>
+    <p>
+      Quality reporting was done manually across multiple sources - call
+      recordings reviewed in Ameyo, agent scores tallied in spreadsheets, and
+      compliance notes compiled by hand. Each reporting cycle took hours and
+      delayed coaching feedback to agents.
+    </p>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-title">
+    <span class="eyebrow">Method</span>
+    <h2 id="method-title">Method</h2>
+    <p>
+      I sampled <strong>30+ calls per day</strong> in Ameyo against client
+      quality frameworks, ran <strong>calibration</strong> sessions with the
+      operations team for consistent scoring, and applied a <strong>root cause
+      analysis (RCA)</strong> loop: find recurring defects, recommend process
+      fixes, coach agents, then re-audit in the next sample.
+    </p>
+    <p>
+      To remove the manual reporting burden, I built a KPI dashboard in
+      <strong>Excel and Google Sheets</strong> with real-time data integration
+      (IMPORTRANGE) across sources, so scores and compliance flags updated
+      automatically instead of being re-keyed.
+    </p>
+  </section>
+
+  <section class="section" id="artifact" aria-labelledby="artifact-title">
+    <span class="eyebrow">Artifact</span>
+    <h2 id="artifact-title">Artifact</h2>
+    <p>
+      The KPI dashboard consolidated audit outcomes into a single live view -
+      compliance, communication, and process adherence scores per agent, plus
+      program-level rollups. The chart below shows the reporting-time reduction
+      achieved.
+    </p>
+    <div class="card">
+      <div class="bar-chart">
+        <div class="bar-fill" aria-label="60% reduction in manual reporting time"></div>
+      </div>
+      <div class="bar-label">Manual reporting time reduced by <strong>60%</strong></div>
+      <p class="lede">
+        <strong>Methodology note:</strong> the 60% figure and all metrics here
+        are the author's reported outcomes from this role, not independently
+        verified client results. No client names or client-specific metrics are
+        used.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="outcome" aria-labelledby="outcome-title">
+    <span class="eyebrow">Outcome</span>
+    <h2 id="outcome-title">Outcome</h2>
+    <p>
+      Audit accuracy was sustained at <strong>95%+</strong> across 30+ daily
+      evaluations and multiple client programs. The RCA and coaching loop fed
+      back into every sampling round, lifting agent compliance and
+      communication scores over time - and cutting the hours previously lost to
+      manual reporting.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="share-title">
+    <span class="eyebrow">Share</span>
+    <h2 id="share-title">Share this case study</h2>
+    <ShareMenu label="Share" id="share-case-study" />
+  </section>
+</BaseLayout>

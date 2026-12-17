@@ -9,7 +9,11 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith('/404.html') && !page.endsWith('/privacy.html'),
+      filter: (page) =>
+        !page.endsWith('/404.html') &&
+        !page.endsWith('/404') &&
+        !page.endsWith('/privacy.html') &&
+        !page.endsWith('/privacy'),
     }),
   ],
 });
