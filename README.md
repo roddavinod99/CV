@@ -13,6 +13,8 @@ Live site: `https://roddavinod99.github.io/CV/` (via GitHub Pages)
 | `resume.html` | Printable resume document with a Print / Save-as-PDF button |
 | `contact.html` | Contact details + direct contact actions |
 | `hobbies.html` | Hobbies & interests gallery |
+| `404.html` | Themed not-found page (served by GitHub Pages, `noindex`) |
+| `llms.txt` | Plain-text portfolio summary for AI search tools |
 | `Vinod_Kumar_Rodda_Quality_Analyst_Resume.pdf` | Downloadable resume (wired to all Download Resume buttons) |
 | `style.css` | Whole-site theme (pure CSS, no framework) |
 
@@ -46,4 +48,5 @@ GitHub **Settings -> Pages -> Deploy from a branch -> `main` / root**.
   no backend or form service required.
 - Share menus build share-intent URLs at runtime from `location.href`,
   with native Web Share and copy-link fallbacks.
+- Analytics: GA4 (`G-9ET07EVSZQ`) pageviews plus custom events (`resume_download`, `email_click`, `phone_click`, `copy_email`, `copy_link`, `share`, `linkedin_click`, `github_click`, `outbound_click`, `print_resume`). No consent banner by owner decision (approved exception to `ai-resources.yaml`; revisit if EEA/UK traffic grows). Check results in Google Analytics (Acquisition for users/sources, Engagement > Pages for per-page views) and search visibility in Google Search Console.
 - Local-only files (`.agents/`, `opencode.json`, `*.zip`) are git-ignored.
