@@ -2,7 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [ '**' ]
+    # Every branch except the archive snapshots (those hold the pre-Astro
+    # static site and have no npm project, so the suite cannot run there).
+    branches-ignore:
+      - 'archive/**'
   pull_request:
 
 permissions:
