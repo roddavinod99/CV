@@ -54,5 +54,20 @@
       ]
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "src": "Image/shot-desktop.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Vinod Kumar Rodda portfolio home page — desktop"
+    },
+    {
+      "src": "Image/shot-mobile.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Vinod Kumar Rodda portfolio home page — mobile"
+    }
+  ]
 }
