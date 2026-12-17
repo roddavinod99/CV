@@ -23,7 +23,7 @@ test.describe('a11y', () => {
       await page.addScriptTag({ path: axePath });
       const results = await page.evaluate(() => (window as any).axe.run());
       const violations = results.violations.filter(
-        (v) => v.impact === 'serious' || v.impact === 'critical',
+        (v: { impact?: string | null }) => v.impact === 'serious' || v.impact === 'critical',
       );
       expect(violations).toEqual([]);
     });

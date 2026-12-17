@@ -94,16 +94,13 @@ function closestMatch(
   if (href) {
     if (href.startsWith('mailto:')) return { type: 'email-click' };
     if (href.startsWith('tel:')) return { type: 'phone-click' };
+    if (element.hasAttribute('download')) return { type: 'resume-download' };
     try {
       const url = new URL(href);
       if (url.hostname.includes('linkedin.com')) return { type: 'linkedin-click' };
       if (url.hostname.includes('github.com')) return { type: 'github-click' };
       if (isDevstackioOutbound(href)) return { type: 'outbound-click' };
-      if (
-        href.includes('Resume') ||
-        href.includes('resume') ||
-        element.hasAttribute('download')
-      ) {
+      if (href.includes('Resume') || href.includes('resume')) {
         return { type: 'resume-download' };
       }
     } catch {

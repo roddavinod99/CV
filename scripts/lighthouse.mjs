@@ -37,7 +37,7 @@ for (const page of PAGES) {
   const url = BASE + page;
   const out = join(TMP, `lh-${page.replace(/\//g, '_') || 'index'}.json`);
   try {
-    const stdout = execSync(
+    execSync(
       `npx --yes lighthouse "${url}" --output=json --output-path="${out}" --quiet --chrome-flags="--headless --no-sandbox --disable-gpu"`,
       { maxBuffer: 50 * 1024 * 1024, timeout: 240 * 1000 },
     );

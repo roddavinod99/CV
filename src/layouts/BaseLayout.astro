@@ -25,15 +25,15 @@ const { title, description, canonicalPath, ...seoProps } = Astro.props;
     {...seoProps}
   >
     <!-- Pre-paint theme script: reads localStorage['theme'] else prefers-color-scheme,
-         sets document.documentElement.dataset.theme before paint. -->
-    <script>
+         sets document.documentElement.dataset.theme before paint.
+         NOTE: in Astro any attribute other than `src` on <script> implies
+         `is:inline`, so this script is plain JS — no TypeScript annotations. -->
+    <script slot="head">
       (function () {
         try {
-          const win = window as unknown as { theme?: string };
-          const stored = localStorage.getItem('theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = stored ?? (prefersDark ? 'dark' : 'light');
-          win.theme = theme;
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored || (prefersDark ? 'dark' : 'light');
           document.documentElement.dataset.theme = theme;
         } catch (e) {
           // No-op if localStorage is unavailable.
@@ -45,12 +45,9 @@ const { title, description, canonicalPath, ...seoProps } = Astro.props;
     <script async slot="head" src="https://www.googletagmanager.com/gtag/js?id=G-9ET07EVSZQ"></script>
     <script slot="head">
       (function () {
-        const w = window as unknown as {
-          dataLayer: unknown[];
-          gtag?: (...args: unknown[]) => void;
-        };
+        const w = window;
         w.dataLayer = w.dataLayer || [];
-        function gtag(...args: unknown[]) {
+        function gtag(...args) {
           w.dataLayer.push(args);
         }
         w.gtag = gtag;

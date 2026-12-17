@@ -63,7 +63,10 @@ test.describe('smoke', () => {
           await expect(toggle).toBeVisible();
           const before = await page.evaluate(() => document.documentElement.dataset.theme);
           await toggle.click();
-          await page.waitForFunction((prev: string) => document.documentElement.dataset.theme !== prev, before);
+          await page.waitForFunction(
+            (prev: string | undefined) => document.documentElement.dataset.theme !== prev,
+            before,
+          );
           const after = await page.evaluate(() => document.documentElement.dataset.theme);
           expect(after).not.toBe(before);
           await expect(toggle).toHaveAttribute('aria-pressed', after === 'dark' ? 'true' : 'false');
@@ -88,6 +91,12 @@ test.describe('smoke', () => {
           await page.goto('', { waitUntil: 'networkidle' });
           const downloadLink = page.locator('a[download]').first();
           await expect(downloadLink).toBeVisible();
+
+          // site.ts is a deferred module: wait for its init marker so the
+          // delegated click listener is registered before we spy on gtag.
+          await page.waitForFunction(
+            () => document.documentElement.dataset.siteInit === '1',
+          );
 
           // The GA script is async; in headless it may not load within the test
           // window. Verify the integration is wired (script present).
@@ -128,6 +137,12 @@ test.describe('smoke', () => {
           await page.goto('resume.html', { waitUntil: 'networkidle' });
           const printBtn = page.locator('#print-resume');
           await expect(printBtn).toBeVisible();
+
+          // site.ts is a deferred module: wait for its init marker so the
+          // delegated click listener is registered before we spy on gtag.
+          await page.waitForFunction(
+            () => document.documentElement.dataset.siteInit === '1',
+          );
 
           // The GA script is async; in headless it may not load within the test
           // window. Only assert event firing when gtag actually loaded.
@@ -175,7 +190,10 @@ test.describe('smoke', () => {
           await expect(toggle).toBeVisible();
           const before = await page.evaluate(() => document.documentElement.dataset.theme);
           await toggle.click();
-          await page.waitForFunction((prev: string) => document.documentElement.dataset.theme !== prev, before);
+          await page.waitForFunction(
+            (prev: string | undefined) => document.documentElement.dataset.theme !== prev,
+            before,
+          );
         });
 
         test('share button opens popover', async ({ page }) => {

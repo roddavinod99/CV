@@ -1,5 +1,4 @@
 import { chromium } from 'playwright';
-import fs from 'fs';
 
 const BASE = 'http://localhost:4321/CV/';
 const OUT = 'public/Image';
