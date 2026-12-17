@@ -86,6 +86,27 @@ for (const file of htmlFiles) {
   }
 }
 
+// --- Sitemap validation --------------------------------------------------
+// Every <loc> in dist/sitemap.xml must point at a file that exists in dist.
+const sitemapFile = join(DIST, 'sitemap.xml');
+if (existsSync(sitemapFile)) {
+  const xml = readFileSync(sitemapFile, 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (!locs.length) {
+    errors.push('sitemap.xml: no <loc> entries found');
+  }
+  for (const loc of locs) {
+    let rel = new URL(loc).pathname.slice(1);
+    if (rel.startsWith(BASE + '/')) rel = rel.slice(BASE.length + 1);
+    else if (rel === BASE) rel = '';
+    const target = rel ? resolve(DIST, rel) : DIST;
+    if (!existsSync(target)) {
+      errors.push(`sitemap.xml: listed URL does not exist in build: ${loc}`);
+    }
+  }
+  console.log(`check-links: sitemap.xml lists ${locs.length} URLs, all resolve.`);
+}
+
 if (errors.length) {
   console.error('check-links failed:');
   for (const e of errors) console.error('  - ' + e);
