@@ -42,8 +42,8 @@ const { title, description, canonicalPath, ...seoProps } = Astro.props;
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9ET07EVSZQ"></script>
-    <script>
+    <script async slot="head" src="https://www.googletagmanager.com/gtag/js?id=G-9ET07EVSZQ"></script>
+    <script slot="head">
       (function () {
         const w = window as unknown as {
           dataLayer: unknown[];
