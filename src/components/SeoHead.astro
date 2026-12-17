@@ -1,0 +1,92 @@
+---
+import { personGraph } from '../lib/schema';
+import { site } from '../data/site';
+import { withBase } from '../lib/urls';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogType?: 'website' | 'profile';
+  noindex?: boolean;
+  dateModified?: string;
+  pageKind?: 'home' | 'subpage';
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogType = 'website',
+  noindex = false,
+  dateModified,
+  pageKind = 'subpage',
+} = Astro.props;
+
+// Canonical URL: Astro.site resolves canonical; append base + path.
+const base = import.meta.env.BASE_URL.replace(/\/$/, ''); // '/CV'
+const siteOrigin = Astro.site ?? 'https://roddavinod99.github.io';
+const canonicalUrl = new URL(`${base}${canonicalPath}`, siteOrigin).href;
+
+const robots = noindex
+  ? 'noindex, follow'
+  : pageKind === 'home'
+    ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    : 'index, follow';
+
+const ogImage = new URL(`${base}/Image/og-image.png`, siteOrigin).href;
+const ogImageAlt = 'Portrait of Vinod Kumar Rodda';
+
+// JSON-LD from personGraph (home gets ProfilePage; subpage just WebSite + Person).
+const jsonLd = personGraph(pageKind, canonicalUrl, dateModified);
+
+const themeColor = '#27374D';
+const ogLocale = 'en_IN';
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={robots} />
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="en-IN" href={canonicalUrl} />
+  <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogImageAlt} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content={ogLocale} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content={ogImageAlt} />
+
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2327374D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='bold' fill='%23DDE6ED' text-anchor='middle'%3EVR%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="apple-touch-icon" href={withBase('/Image/icon-192.png')} />
+  <link rel="manifest" href={withBase('/manifest.json')} />
+  <meta name="theme-color" content={themeColor} />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+  <slot name="head" />
+</head>

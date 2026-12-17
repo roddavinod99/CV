@@ -1,0 +1,25 @@
+---
+import { person } from '../data/person';
+import { withBase } from '../lib/urls';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>{person.name}</strong>
+      <br />
+      <span>{person.jobTitle} | Call Auditing | RCA</span>
+    </div>
+    <div>
+      <a href={withBase('/')}>Back to home <Icon name="arrow-up" size={14} /></a>
+      &nbsp;|&nbsp;
+      <a href={`mailto:${person.email}`}>{person.email}</a>
+      &nbsp;|&nbsp;
+      <a href={withBase('/privacy.html')}>Privacy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">Copyright {year} {person.name} | Quality Analyst</div>
+</footer>

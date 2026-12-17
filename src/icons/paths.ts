@@ -7,7 +7,7 @@
  *   (npm pack lucide-static@1.93.0 -> package/icons/<kebab>.svg; inner content
  *   taken from between the <svg ...> opening tag and </svg>.)
  *
- * Icons: share-2, check, clock, activity, flask-conical, users, graduation-cap, pencil-ruler, globe, arrow-right, map-pin, phone, mail, briefcase, code, file-text, arrow-up, trophy, footprints, tv, book-open, wrench
+ * Icons: share-2, check, clock, activity, flask-conical, users, graduation-cap, pencil-ruler, globe, arrow-right, map-pin, phone, mail, briefcase, code, file-text, arrow-up, trophy, footprints, tv, book-open, wrench, sun, moon
  *
  * Do not hand-edit; regenerate from the pinned lucide-static@1.93.0 SVGs.
  */
@@ -34,5 +34,7 @@ export const iconPaths: Record<string, string> = {
   'footprints': '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /> <path d="M16 17h4" /> <path d="M4 13h4" />',
   'tv': '<path d="m17 2-5 5-5-5" /> <rect width="20" height="15" x="2" y="7" rx="2" />',
   'book-open': '<path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />',
-  'wrench': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />'
+  'wrench': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />',
+  'sun': '<circle cx="12" cy="12" r="5" /> <line x1="12" x2="12" y1="1" y2="3" /> <line x1="12" x2="12" y1="21" y2="23" /> <line x1="4.22" x2="5.64" y1="4.22" y2="5.64" /> <line x1="18.36" x2="19.78" y1="18.36" y2="19.78" /> <line x1="1" x2="3" y1="12" y2="12" /> <line x1="21" x2="23" y1="12" y2="12" /> <line x1="4.22" x2="5.64" y1="19.78" y2="18.36" /> <line x1="18.36" x2="19.78" y1="5.64" y2="4.22" />',
+  'moon': '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79" />'
 };
