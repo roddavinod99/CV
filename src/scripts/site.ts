@@ -4,10 +4,9 @@
    Guarded so repeated injections (astro:page-load) do not re-bind.
 ---------------------------------------------------------------- */
 
-if (document.documentElement.dataset.siteInit) {
-  return;
-}
-document.documentElement.dataset.siteInit = '1';
+(function () {
+  if (document.documentElement.dataset.siteInit) return;
+  document.documentElement.dataset.siteInit = '1';
 
 const W = window as unknown as {
   gtag?: (...args: unknown[]) => void;
@@ -286,4 +285,5 @@ document.addEventListener('click', (event: MouseEvent) => {
     const el = document.getElementById(id);
     if (el) observer.observe(el);
   });
+})();
 })();

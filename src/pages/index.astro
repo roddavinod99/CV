@@ -1,0 +1,432 @@
+---
+import { person } from '../data/person';
+import { withBase } from '../lib/urls';
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.png';
+import doodle from '../assets/doodle-reading.svg?url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareMenu from '../components/ShareMenu.astro';
+import Icon from '../components/Icon.astro';
+
+const dateModified = new Date().toISOString();
+const resumeHref = withBase('/Vinod_Kumar_Rodda_Quality_Analyst_Resume.pdf');
+const hobbiesHref = withBase('/hobbies.html');
+
+// Share targets for the contact-section share block (mirrors ShareMenu,
+// but keeps ids unique: ShareMenu hardcodes share-trigger/share-popover,
+// which already renders in the header and in the hero #share-hero wrapper).
+const sharePageUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? 'https://roddavinod99.github.io',
+).href;
+const encodedShareUrl = encodeURIComponent(sharePageUrl);
+const encodedShareTitle = encodeURIComponent('Vinod Kumar Rodda - Quality Analyst');
+const linkedinShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`;
+const xShare = `https://twitter.com/intent/tweet?url=${encodedShareUrl}&text=${encodedShareTitle}`;
+const whatsappShare = `https://wa.me/?text=${encodedShareTitle}%20${encodedShareUrl}`;
+const facebookShare = `https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`;
+const telegramShare = `https://t.me/share/url?url=${encodedShareUrl}&text=${encodedShareTitle}`;
+
+const skillIcons: Record<string, string> = {
+  'Quality metrics I track': 'activity',
+  Methodologies: 'flask-conical',
+  'Core competencies': 'users',
+};
+---
+
+<BaseLayout
+  title="Vinod Kumar Rodda - Quality Analyst"
+  description="Portfolio of Vinod Kumar Rodda, Quality Analyst specialising in call quality auditing, RCA and process improvement. 3+ years experience, 30+ audits/day at 95%+ accuracy."
+  canonicalPath="/"
+  pageKind="home"
+  dateModified={dateModified}
+>
+  <!-- Skip link targeting #main (BaseLayout <main id="main">) -->
+  <a id="skip-target" href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          Open to Quality Analyst roles
+        </span>
+        <h1 id="hero-title">
+          Quality Analyst turning calls into <span class="accent">coaching &amp; results.</span>
+        </h1>
+        <p class="hero-role">Call Quality Auditing | RCA | Process Improvement</p>
+        <p class="hero-desc">{person.description}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={withBase('/#contact')}>Get in Touch</a>
+          <a class="btn btn-hero-ghost" href={resumeHref} download>Download Resume</a>
+        </div>
+        <div class="hero-socials">
+          <a href={`mailto:${person.email}`}>Email</a>
+          <a href={`mailto:${person.workEmail}`}>Work Email</a>
+          <a href={person.linkedinUrl} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={person.githubUrl} target="_blank" rel="noopener">GitHub</a>
+          <a href={person.phoneHref}>{person.phoneDisplay}</a>
+          <ShareMenu label="Share" id="share-hero" />
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="profile-photo">
+          <Picture
+            src={portrait}
+            formats={['avif', 'webp']}
+            widths={[260, 360, 520]}
+            sizes="(max-width: 560px) 180px, (max-width: 900px) 220px, 260px"
+            alt="Portrait of Vinod Kumar Rodda"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="profile-meta">
+          <strong>{person.name}</strong>
+          <span>{person.worksFor} | {person.address.locality}</span>
+        </div>
+        <div class="profile-chips">
+          <span class="float-chip">
+            <Icon name="check" size={14} /> 95%+ audit accuracy
+          </span>
+          <span class="float-chip bottom">
+            <Icon name="clock" size={14} /> 30+ audits / day
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stats-grid" role="list">
+      {person.stats.map((stat) => (
+        <div class="stat" role="listitem">
+          <b>{stat.value}</b>
+          <span>{stat.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <span class="eyebrow">Career</span>
+    <h2 id="experience-title">Work experience</h2>
+    <p class="lede">
+      From customer care to quality analytics - auditing calls, spotting patterns,
+      and coaching agents with data.
+    </p>
+    <div class="timeline">
+      {person.experience.map((job) => (
+        <div class="timeline-item">
+          <div class="timeline-card">
+            <span class="period">{job.period}</span>
+            <h3>{job.title}</h3>
+            <div class="company">{job.company} | {job.location}</div>
+            <ul>
+              {job.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="section" id="achievements" aria-labelledby="achievements-title">
+    <span class="eyebrow">Proof</span>
+    <h2 id="achievements-title">Key achievements</h2>
+    <p class="lede">Outcomes, not just activities.</p>
+    <div class="grid-2">
+      <div class="card achieve">
+        <span class="tick"><Icon name="check" size={16} /></span>
+        <p>
+          <b>Cut manual reporting 60%</b> with an automated quality KPI dashboard
+          across data sources.
+        </p>
+      </div>
+      <div class="card achieve">
+        <span class="tick"><Icon name="check" size={16} /></span>
+        <p>
+          <b>Reduced handling time</b> by removing redundant workflows and coaching
+          navigation.
+        </p>
+      </div>
+      <div class="card achieve">
+        <span class="tick"><Icon name="check" size={16} /></span>
+        <p>
+          <b>Held 95%+ audit accuracy</b> across 30+ daily evaluations and multiple
+          client programs.
+        </p>
+      </div>
+      <div class="card achieve">
+        <span class="tick"><Icon name="check" size={16} /></span>
+        <p>
+          <b>Audited 30+ calls/day</b> and coached a 25+ agent team on compliance
+          &amp; communication.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How I audit -->
+  <section class="section" id="process" aria-labelledby="process-title">
+    <span class="eyebrow">Method</span>
+    <h2 id="process-title">How I audit</h2>
+    <p class="lede">The same loop behind every result above.</p>
+    <div class="process-grid">
+      <!-- Illustration: Open Doodles "Reading Side" by Pablo Stanley (CC0, opendoodles.com) -->
+      <div class="card doodle-card">
+        <img
+          src={doodle}
+          width={1024}
+          height={768}
+          loading="lazy"
+          decoding="async"
+          alt="Doodle of a person reviewing notes beside a plan"
+        />
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Sample &amp; listen</h3>
+          <p>30+ calls a day reviewed in Ameyo against client guidelines.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Score the framework</h3>
+          <p>Compliance, communication, process - calibrated for consistency.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Find the root cause</h3>
+          <p>RCA on recurring defects, then targeted process fixes.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Coach &amp; re-audit</h3>
+          <p>Actionable feedback per agent, verified in the next sample.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <span class="eyebrow">Capabilities</span>
+    <h2 id="skills-title">Professional skills</h2>
+    <p class="lede">
+      The toolkit I use to measure quality, explain it, and improve it.
+    </p>
+    <div class="grid-3">
+      {person.skills.slice(0, 6).map((skill) => (
+        <div class="card">
+          <h3>{skill.title}</h3>
+          <p>{skill.description}</p>
+        </div>
+      ))}
+    </div>
+    <div class="grid-3 mt-card">
+      {person.skills.slice(6).map((skill) => (
+        <div class="card">
+          <div class="icon">
+            <Icon name={skillIcons[skill.title]} size={16} />
+          </div>
+          <h3>{skill.title}</h3>
+          <p>{skill.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="section" id="education" aria-labelledby="education-title">
+    <span class="eyebrow">Background</span>
+    <h2 id="education-title">Education</h2>
+    <p class="lede">Engineering foundation, quality career.</p>
+    <div class="grid-2">
+      {person.education.map((edu, i) => (
+        <div class="card edu-card">
+          <div class="icon">
+            <Icon name={i === 0 ? 'graduation-cap' : 'pencil-ruler'} size={16} />
+          </div>
+          <h3>{edu.institution}</h3>
+          <p>{edu.description}</p>
+          <span class="date">{edu.period}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Websites -->
+  <section class="section" id="websites" aria-labelledby="websites-title">
+    <span class="eyebrow">Projects</span>
+    <h2 id="websites-title">My websites</h2>
+    <p class="lede">Two developer platforms I build and run.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="icon"><Icon name="globe" size={16} /></div>
+        <h3>DevStackIO</h3>
+        <p>
+          My blog on developer tools, AI, Cloud &amp; DevOps - practical guides and
+          tutorials.
+        </p>
+        <p class="card-link">
+          <a
+            href="https://www.devstackio.com/"
+            target="_blank"
+            rel="noopener"
+          >
+            <b>Visit devstackio.com <Icon name="arrow-right" size={16} /></b>
+          </a>
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon"><Icon name="wrench" size={16} /></div>
+        <h3>DevStackIO Tools</h3>
+        <p>
+          172 free developer tools - encoders, formatters, generators and converters.
+          100% client-side, no login.
+        </p>
+        <p class="card-link">
+          <a
+            href="https://tools.devstackio.com/"
+            target="_blank"
+            rel="noopener"
+          >
+            <b>Visit tools.devstackio.com <Icon name="arrow-right" size={16} /></b>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Languages -->
+  <section class="section" id="languages" aria-labelledby="languages-title">
+    <span class="eyebrow">Profile</span>
+    <h2 id="languages-title">Languages</h2>
+    <p class="lede">
+      Working languages for audits, coaching, and customers.
+    </p>
+    <div class="grid-3">
+      {person.languages.map((lang) => (
+        <div class="card lang">
+          <h3>{lang.name}</h3>
+          <p>{lang.description}</p>
+          <span class="pill">{lang.proficiency}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Hobbies -->
+  <section class="section" id="hobbies" aria-labelledby="hobbies-title">
+    <span class="eyebrow">Beyond work</span>
+    <h2 id="hobbies-title">Hobbies &amp; interests</h2>
+    <p class="lede">Balance off the QA desk.</p>
+    <div class="card">
+      <p>
+        <b>Football | Running | Anime | Manga.</b>{' '}
+        <a href={hobbiesHref}>More on my hobbies page <Icon name="arrow-right" size={16} /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <span class="eyebrow">Contact</span>
+    <h2 id="contact-title">Get in touch</h2>
+    <p class="lede">
+      Prefer the <a href={withBase('/contact.html')}>full contact page</a>? Or reach me directly below.
+    </p>
+    <div class="contact-grid">
+      <div class="info-card">
+        <h3>{person.name}</h3>
+        <div class="info-row">
+          <span><Icon name="map-pin" size={16} /></span>
+          <span>{person.addressDisplay}</span>
+        </div>
+        <div class="info-row">
+          <span><Icon name="phone" size={16} /></span>
+          <a href={person.phoneHref}>{person.phoneDisplay}</a>
+        </div>
+        <div class="info-row">
+          <span><Icon name="mail" size={16} /></span>
+          <span>
+            <a href={`mailto:${person.email}`}>{person.email}</a><br />
+            <a href={`mailto:${person.workEmail}`}>{person.workEmail}</a>
+          </span>
+        </div>
+        <div class="info-row">
+          <span><Icon name="briefcase" size={16} /></span>
+          <a href={person.linkedinUrl} target="_blank" rel="noopener">
+            LinkedIn
+          </a>
+        </div>
+        <div class="info-row">
+          <span><Icon name="code" size={16} /></span>
+          <a href={person.githubUrl} target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="info-row">
+          <span><Icon name="file-text" size={16} /></span>
+          <a href={resumeHref} download>Download Resume</a>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Direct lines</h3>
+        <p class="card-sub">Email is fastest - every message gets read.</p>
+        <div class="contact-actions">
+          <a class="btn btn-slate" href={`mailto:${person.email}?subject=Hello%20Vinod`}>
+            Email Me
+          </a>
+          <a class="btn btn-outline" href={`mailto:${person.workEmail}?subject=Hello%20Vinod`}>
+            Email Work
+          </a>
+          <button class="btn btn-outline" type="button" id="copy-email">
+            Copy Email
+          </button>
+          <a class="btn btn-outline" href={person.phoneHref}>Call Me</a>
+          <a class="btn btn-outline" href={person.linkedinUrl} target="_blank" rel="noopener">
+            LinkedIn
+          </a>
+          <a class="btn btn-outline" href={person.githubUrl} target="_blank" rel="noopener">
+            GitHub
+          </a>
+        </div>
+        <div class="share share-light">
+          <details>
+            <summary class="btn btn-outline">
+              <Icon name="share-2" size={16} /> Share this portfolio
+            </summary>
+            <div class="share-menu">
+              <button type="button" data-native-share hidden>
+                Share via...
+              </button>
+              <a data-share="linkedin" target="_blank" rel="noopener" href={linkedinShare}>
+                LinkedIn
+              </a>
+              <a data-share="x" target="_blank" rel="noopener" href={xShare}>
+                X (Twitter)
+              </a>
+              <a data-share="whatsapp" target="_blank" rel="noopener" href={whatsappShare}>
+                WhatsApp
+              </a>
+              <a data-share="facebook" target="_blank" rel="noopener" href={facebookShare}>
+                Facebook
+              </a>
+              <a data-share="telegram" target="_blank" rel="noopener" href={telegramShare}>
+                Telegram
+              </a>
+              <button type="button" data-copy-link>Copy link</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -5,9 +5,10 @@ interface Props {
   label?: string;
   title?: string;
   url?: string;
+  id?: string;
 }
 
-const { label = 'Share', title, url } = Astro.props;
+const { label = 'Share', title, url, id = 'share-popover' } = Astro.props;
 
 // Page URL/title for share-intent URLs (upgraded by site.ts at runtime).
 const pageUrl = url ?? new URL(Astro.url.pathname, Astro.site ?? 'https://roddavinod99.github.io').href;
@@ -22,8 +23,6 @@ const shareTargets: Record<string, string> = {
   facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
   telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
 };
-
-const id = 'share-popover';
 ---
 
 <button
