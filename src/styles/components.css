@@ -504,6 +504,12 @@ section[id] { scroll-margin-top: 4.5rem; }
   padding: 1.8rem;
   box-shadow: var(--shadow);
 }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.1rem; }
+.form-group label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+.form-group input, .form-group textarea { width: 100%; padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 0.93rem; background: var(--mist-soft); color: var(--ink); }
+.form-group input:focus, .form-group textarea:focus { outline: 2px solid var(--slate); outline-offset: 1px; background: #fff; }
+.form-group textarea { min-height: 130px; resize: vertical; }
 .form-card h3,
 .form-card h2 {
   font-family: var(--font-display);
