@@ -92,7 +92,7 @@ const qrImage = withBase('/Image/qr-portfolio.png');
     }
   </style>
 
-  <div class="resume" id="main">
+  <div class="resume">
     <div class="resume-actions">
       <button
         class="btn btn-slate"
@@ -161,28 +161,14 @@ const qrImage = withBase('/Image/qr-portfolio.png');
       ))}
 
       <h2>TECHNICAL SKILLS &amp; QUALITY METRICS</h2>
-      <ul>
-        <li>
-          <strong>Quality Tools:</strong> Ameyo, Quality Audit Frameworks, Call
-          Calibration, Verint (familiar)
-        </li>
-        <li>
-          <strong>Metrics:</strong> CSAT, AHT, FCR, QA Scorecards
-        </li>
-        <li>
-          <strong>Data &amp; Analytics:</strong> Microsoft Excel (Advanced),
-          Google Sheets, IMPORTRANGE, KPI Dashboard Development
-        </li>
-        <li>
-          <strong>Methodologies:</strong> Root Cause Analysis (RCA), Process
-          Improvement, Quality Framework Implementation
-        </li>
-        <li>
-          <strong>Core Competencies:</strong> Quality Assurance, Call Quality
-          Auditing, Agent Coaching, Performance Management, Compliance
-          Monitoring
-        </li>
-      </ul>
+      <div class="grid-3">
+        {person.skills.map((skill) => (
+          <div class="card">
+            <h3>{skill.title}</h3>
+            <p>{skill.description}</p>
+          </div>
+        ))}
+      </div>
 
       <h2>KEY ACHIEVEMENTS</h2>
       <ul>
