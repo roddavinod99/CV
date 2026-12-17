@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import ShareMenu from './ShareMenu.astro';
+import { site } from '../data/site';
+import { withBase } from '../lib/urls';
+
+const { pathname } = Astro.url;
+
+function linkPath(href: string): string {
+  return href.split('#')[0].split('?')[0];
+}
+
+function isActive(href: string): boolean {
+  const target = withBase(linkPath(href));
+  return pathname === target;
+}
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={withBase('/')}>
+      <span class="brand-mark">VR</span>
+      <span class="brand-text">
+        <strong>Vinod Kumar Rodda</strong>
+        <span>Quality Analyst | Hyderabad</span>
+      </span>
+    </a>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {site.nav.map((item) => (
+        <a
+          class={`nav-link${isActive(item.href) ? ' [aria-current=page]' : ''}`}
+          href={withBase(item.href)}
+        >
+          {item.label}
+        </a>
+      ))}
+      <ShareMenu label="Share" />
+    </nav>
+
+    <button
+      type="button"
+      id="theme-toggle"
+      aria-label="Toggle colour theme"
+      aria-pressed="false"
+    >
+      <Icon name="sun" size={18} />
+      <Icon name="moon" size={18} />
+    </button>
+  </div>
+</header>

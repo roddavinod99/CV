@@ -1,0 +1,24 @@
+/* -------------------------------------------------
+   Utilities
+   Ported from archive/pre-rebuild-2026-12-17 style.css (Phase-1+2).
+-------------------------------------------------- */
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+
+/* Utilities replacing former inline styles */
+.btn-hero-ghost { background: transparent; color: #fff; border-color: rgba(221, 230, 237, 0.4); }
+.mt-card { margin-top: 1.2rem; }
+.card-link { margin-top: 0.8rem; }
+.fun-fact { margin-top: 1.2rem; text-align: center; }
+
+/* 404 */
+.not-found-code {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  color: var(--navy);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}

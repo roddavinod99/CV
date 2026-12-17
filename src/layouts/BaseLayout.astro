@@ -1,0 +1,74 @@
+---
+import SeoHead from '../components/SeoHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogType?: 'website' | 'profile';
+  noindex?: boolean;
+  dateModified?: string;
+  pageKind?: 'home' | 'subpage';
+}
+
+const { title, description, canonicalPath, ...seoProps } = Astro.props;
+---
+
+<html lang="en">
+  <SeoHead
+    title={title}
+    description={description}
+    canonicalPath={canonicalPath}
+    {...seoProps}
+  >
+    <!-- Pre-paint theme script: reads localStorage['theme'] else prefers-color-scheme,
+         sets document.documentElement.dataset.theme before paint. -->
+    <script>
+      (function () {
+        try {
+          const win = window as unknown as { theme?: string };
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = stored ?? (prefersDark ? 'dark' : 'light');
+          win.theme = theme;
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          // No-op if localStorage is unavailable.
+        }
+      })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async slot="head" src="https://www.googletagmanager.com/gtag/js?id=G-9ET07EVSZQ"></script>
+    <script slot="head">
+      (function () {
+        const w = window as unknown as {
+          dataLayer: unknown[];
+          gtag?: (...args: unknown[]) => void;
+        };
+        w.dataLayer = w.dataLayer || [];
+        function gtag(...args: unknown[]) {
+          w.dataLayer.push(args);
+        }
+        w.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-9ET07EVSZQ', { send_page_view: false });
+      })();
+    </script>
+
+    <ClientRouter fallback="swap" />
+  </SeoHead>
+
+  <body>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <span id="announcer" class="sr-only" role="status" aria-live="polite"></span>
+    <script type="module">import '../scripts/site.ts';</script>
+  </body>
+</html>

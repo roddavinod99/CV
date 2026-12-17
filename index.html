@@ -25,17 +25,17 @@
   <meta property="og:description" content="3+ years in call quality auditing, RCA and agent coaching. 30+ audits/day at 95%+ accuracy.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://roddavinod99.github.io/CV/">
-  <meta property="og:image" content="https://roddavinod99.github.io/CV/Image/Vinod%20Kumar%20Rodda.png">
-  <meta property="og:image:width" content="882">
-  <meta property="og:image:height" content="882">
-  <meta property="og:image:alt" content="Portrait of Vinod Kumar Rodda">
+  <meta property="og:image" content="https://roddavinod99.github.io/CV/Image/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vinod Kumar Rodda - Quality Analyst portfolio">
   <meta property="og:site_name" content="Vinod Kumar Rodda Portfolio">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vinod Kumar Rodda - Quality Analyst">
   <meta name="twitter:description" content="3+ years in call quality auditing, RCA and agent coaching. 30+ audits/day at 95%+ accuracy.">
-  <meta name="twitter:image" content="https://roddavinod99.github.io/CV/Image/Vinod%20Kumar%20Rodda.png">
-  <meta name="twitter:image:alt" content="Portrait of Vinod Kumar Rodda">
+  <meta name="twitter:image" content="https://roddavinod99.github.io/CV/Image/og-image.png">
+  <meta name="twitter:image:alt" content="Vinod Kumar Rodda - Quality Analyst portfolio">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,14 +43,6 @@
     "name": "Vinod Kumar Rodda - Quality Analyst Portfolio",
     "url": "https://roddavinod99.github.io/CV/",
     "description": "Portfolio of Vinod Kumar Rodda, Quality Analyst specialising in call quality auditing, RCA and process improvement.",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://roddavinod99.github.io/CV/?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    },
     "author": {
       "@type": "Person",
       "name": "Vinod Kumar Rodda"
@@ -113,16 +105,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://unpkg.com">
-  <link rel="preload" as="image" href="Image/Vinod%20Kumar%20Rodda.png" type="image/png">
+  <link rel="preload" as="image" href="Image/vinod-kumar-rodda-520.webp" type="image/webp" fetchpriority="high">
   <link rel="prefetch" href="resume.html">
   <link rel="prefetch" href="contact.html">
   <link rel="prefetch" href="hobbies.html">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#27374D">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Header -->
   <header class="site-header">
@@ -143,18 +136,18 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
   <!-- Hero -->
-  <section class="hero" id="top">
+  <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-inner">
       <div>
         <span class="hero-badge"><span class="dot"></span> Open to Quality Analyst roles</span>
-        <h1>Quality Analyst turning calls into <span class="accent">coaching &amp; results.</span></h1>
+        <h1 id="hero-title">Quality Analyst turning calls into <span class="accent">coaching &amp; results.</span></h1>
         <p class="hero-role">Call Quality Auditing | RCA | Process Improvement</p>
         <p class="hero-desc">Quality Analyst with 3+ years in call monitoring, quality auditing, and performance coaching within BPO environments. Skilled in finding root causes of quality gaps, building KPI dashboards, and lifting agent performance through data-driven insights and process optimization.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Get in Touch</a>
-          <a class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(221,230,237,.4)" href="Vinod_Kumar_Rodda_Quality_Analyst_Resume.pdf" download>Download Resume</a>
+          <a class="btn btn-hero-ghost" href="Vinod_Kumar_Rodda_Quality_Analyst_Resume.pdf" download>Download Resume</a>
         </div>
         <div class="hero-socials">
           <a href="mailto:roddavinod99@gmail.com">Email</a>
@@ -178,7 +171,10 @@
       </div>
       <div class="profile-card">
         <div class="profile-photo">
-          <img src="Image/Vinod Kumar Rodda.png" alt="Portrait of Vinod Kumar Rodda" width="882" height="882">
+          <picture>
+            <source srcset="Image/vinod-kumar-rodda-520.webp" type="image/webp">
+            <img src="Image/vinod-kumar-rodda-520.png" alt="Portrait of Vinod Kumar Rodda" width="520" height="520" fetchpriority="high" decoding="async">
+          </picture>
         </div>
         <div class="profile-meta">
           <strong>Vinod Kumar Rodda</strong>
@@ -203,9 +199,9 @@
     </div>
 
   <!-- Experience -->
-  <section class="section" id="experience">
+  <section class="section" id="experience" aria-labelledby="experience-title">
     <span class="eyebrow">Career</span>
-    <h2>Work experience</h2>
+    <h2 id="experience-title">Work experience</h2>
     <p class="lede">From customer care to quality analytics - auditing calls, spotting patterns, and coaching agents with data.</p>
     <div class="timeline">
       <div class="timeline-item">
@@ -239,9 +235,9 @@
   </section>
 
   <!-- Achievements -->
-  <section class="section" id="achievements">
+  <section class="section" id="achievements" aria-labelledby="achievements-title">
     <span class="eyebrow">Proof</span>
-    <h2>Key achievements</h2>
+    <h2 id="achievements-title">Key achievements</h2>
     <p class="lede">Outcomes, not just activities.</p>
     <div class="grid-2">
       <div class="card achieve"><span class="tick"><i data-lucide="check"></i></span><p><b>Cut manual reporting 60%</b> with an automated quality KPI dashboard across data sources.</p></div>
@@ -252,13 +248,13 @@
   </section>
 
   <!-- How I audit -->
-  <section class="section" id="process">
+  <section class="section" id="process" aria-labelledby="process-title">
     <span class="eyebrow">Method</span>
-    <h2>How I audit</h2>
+    <h2 id="process-title">How I audit</h2>
     <p class="lede">The same loop behind every result above.</p>
     <div class="process-grid">
       <!-- Illustration: Open Doodles "Reading Side" by Pablo Stanley (CC0, opendoodles.com) -->
-      <div class="card doodle-card"><img src="Image/doodle-reading.svg" alt="Doodle of a person reviewing notes beside a plan" loading="lazy" width="1024" height="768"></div>
+      <div class="card doodle-card"><img src="Image/doodle-reading.svg" alt="Doodle of a person reviewing notes beside a plan" loading="lazy" decoding="async" width="1024" height="768"></div>
       <div class="grid-2">
         <div class="card"><div class="step-num">1</div><h3>Sample &amp; listen</h3><p>30+ calls a day reviewed in Ameyo against client guidelines.</p></div>
         <div class="card"><div class="step-num">2</div><h3>Score the framework</h3><p>Compliance, communication, process - calibrated for consistency.</p></div>
@@ -269,9 +265,9 @@
   </section>
 
   <!-- Skills -->
-  <section class="section" id="skills">
+  <section class="section" id="skills" aria-labelledby="skills-title">
     <span class="eyebrow">Capabilities</span>
-    <h2>Professional skills</h2>
+    <h2 id="skills-title">Professional skills</h2>
     <p class="lede">The toolkit I use to measure quality, explain it, and improve it.</p>
     <div class="grid-3">
       <div class="card"><h3>Quality Assurance &amp; Auditing</h3><p>Quality audit frameworks, call calibration, compliance sampling.</p></div>
@@ -281,7 +277,7 @@
       <div class="card"><h3>Process Improvement &amp; Coaching</h3><p>Actionable feedback and coaching sessions that lift performance.</p></div>
       <div class="card"><h3>Ameyo + Call Calibration</h3><p>Call monitoring and QA workflows. Verint - familiar.</p></div>
     </div>
-    <div class="grid-3" style="margin-top:1.2rem">
+    <div class="grid-3 mt-card">
       <div class="card"><div class="icon"><i data-lucide="activity"></i></div><h3>Quality metrics I track</h3><p>CSAT | AHT | FCR | QA scorecards - the four numbers every quality story hangs on.</p></div>
       <div class="card"><div class="icon"><i data-lucide="flask-conical"></i></div><h3>Methodologies</h3><p>Root Cause Analysis (RCA), process improvement, quality framework implementation.</p></div>
       <div class="card"><div class="icon"><i data-lucide="users"></i></div><h3>Core competencies</h3><p>Agent coaching, performance management, compliance monitoring, calibration.</p></div>
@@ -289,9 +285,9 @@
   </section>
 
   <!-- Education -->
-  <section class="section" id="education">
+  <section class="section" id="education" aria-labelledby="education-title">
     <span class="eyebrow">Background</span>
-    <h2>Education</h2>
+    <h2 id="education-title">Education</h2>
     <p class="lede">Engineering foundation, quality career.</p>
     <div class="grid-2">
       <div class="card edu-card">
@@ -310,30 +306,30 @@
   </section>
 
   <!-- Websites -->
-  <section class="section" id="websites">
+  <section class="section" id="websites" aria-labelledby="websites-title">
     <span class="eyebrow">Projects</span>
-    <h2>My websites</h2>
+    <h2 id="websites-title">My websites</h2>
     <p class="lede">Two developer platforms I build and run.</p>
     <div class="grid-2">
       <div class="card">
         <div class="icon"><i data-lucide="globe"></i></div>
         <h3>DevStackIO</h3>
         <p>My blog on developer tools, AI, Cloud &amp; DevOps - practical guides and tutorials.</p>
-        <p style="margin-top:0.8rem"><a href="https://www.devstackio.com/" target="_blank" rel="noopener"><b>Visit devstackio.com <i data-lucide="arrow-right"></i></b></a></p>
+        <p class="card-link"><a href="https://www.devstackio.com/" target="_blank" rel="noopener"><b>Visit devstackio.com <i data-lucide="arrow-right"></i></b></a></p>
       </div>
       <div class="card">
         <div class="icon"><i data-lucide="wrench"></i></div>
         <h3>DevStackIO Tools</h3>
         <p>172 free developer tools - encoders, formatters, generators and converters. 100% client-side, no login.</p>
-        <p style="margin-top:0.8rem"><a href="https://tools.devstackio.com/" target="_blank" rel="noopener"><b>Visit tools.devstackio.com <i data-lucide="arrow-right"></i></b></a></p>
+        <p class="card-link"><a href="https://tools.devstackio.com/" target="_blank" rel="noopener"><b>Visit tools.devstackio.com <i data-lucide="arrow-right"></i></b></a></p>
       </div>
     </div>
   </section>
 
   <!-- Languages -->
-  <section class="section" id="languages">
+  <section class="section" id="languages" aria-labelledby="languages-title">
     <span class="eyebrow">Profile</span>
-    <h2>Languages</h2>
+    <h2 id="languages-title">Languages</h2>
     <p class="lede">Working languages for audits, coaching, and customers.</p>
     <div class="grid-3">
       <div class="card lang"><h3>English</h3><p>Audit-ready business communication.</p><span class="pill">Fluent</span></div>
@@ -343,17 +339,17 @@
   </section>
 
   <!-- Hobbies -->
-  <section class="section" id="hobbies">
+  <section class="section" id="hobbies" aria-labelledby="hobbies-title">
     <span class="eyebrow">Beyond work</span>
-    <h2>Hobbies &amp; interests</h2>
+    <h2 id="hobbies-title">Hobbies &amp; interests</h2>
     <p class="lede">Balance off the QA desk.</p>
     <div class="card"><p><b>Football | Running | Anime | Manga.</b> <a href="hobbies.html">More on my hobbies page <i data-lucide="arrow-right"></i></a></p></div>
   </section>
 
   <!-- Contact -->
-  <section class="section" id="contact">
+  <section class="section" id="contact" aria-labelledby="contact-title">
     <span class="eyebrow">Contact</span>
-    <h2>Get in touch</h2>
+    <h2 id="contact-title">Get in touch</h2>
     <p class="lede">Prefer the <a href="contact.html">full contact page</a>? Or reach me directly below.</p>
     <div class="contact-grid">
       <div class="info-card">
@@ -372,6 +368,7 @@
           <a class="btn btn-slate" href="mailto:roddavinod99@gmail.com?subject=Hello%20Vinod">Email Me</a>
           <a class="btn btn-outline" href="mailto:vinod.rodda@devstackio.com?subject=Hello%20Vinod">Email Work</a>
           <button class="btn btn-outline" type="button" id="copy-email">Copy Email</button>
+          <span class="sr-only" role="status" aria-live="polite" id="announcer"></span>
           <a class="btn btn-outline" href="tel:+918897325746">Call Me</a>
           <a class="btn btn-outline" href="https://www.linkedin.com/in/vinodkumarrodda/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-outline" href="https://github.com/roddavinod99" target="_blank" rel="noopener">GitHub</a>
@@ -401,7 +398,7 @@
     <div class="footer-bottom">Copyright 2026 Vinod Kumar Rodda | Quality Analyst</div>
   </footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
   <script>
     lucide.createIcons();
     (function () {
@@ -430,6 +427,7 @@
         b.addEventListener('click', function () {
           function done(ok) {
             b.textContent = ok ? 'Link copied!' : 'Copy failed';
+            if (window.announce) window.announce(ok ? 'Link copied' : 'Copy failed');
             setTimeout(function () { b.textContent = 'Copy link'; }, 2000);
           }
           if (navigator.clipboard) { navigator.clipboard.writeText(location.href).then(function () { done(true); }, function () { done(false); }); }
@@ -441,10 +439,35 @@
       var btn = this;
       function done() {
         btn.textContent = 'Copied!';
+        if (window.announce) window.announce('Email copied');
         setTimeout(function () { btn.textContent = 'Copy Email'; }, 2000);
       }
       if (navigator.clipboard) { navigator.clipboard.writeText('roddavinod99@gmail.com').then(done, done); }
     });
+  </script>
+  <script>
+    /* GA4 custom events: guarded no-op if gtag is blocked; also announces copy actions */
+    window.announce = function (msg) { var a = document.getElementById('announcer'); if (a) { a.textContent = ''; a.textContent = msg; } };
+    (function () {
+      function track(name, params) { if (typeof window.gtag === 'function') { window.gtag('event', name, params || {}); } }
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest ? e.target.closest('a,button,summary') : null;
+        if (!el) return;
+        var href = el.getAttribute('href') || '';
+        var label = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50);
+        if (el.hasAttribute('data-share')) { track('share', { method: el.getAttribute('data-share') }); }
+        else if (el.hasAttribute('data-native-share')) { track('share', { method: 'native' }); }
+        else if (el.hasAttribute('data-copy-link')) { track('copy_link'); }
+        else if (el.id === 'copy-email') { track('copy_email'); }
+        else if (el.id === 'print-resume') { track('print_resume'); }
+        else if (href.indexOf('.pdf') !== -1) { track('resume_download', { link_text: label }); }
+        else if (href.indexOf('mailto:') === 0) { track('email_click', { link_text: label }); }
+        else if (href.indexOf('tel:') === 0) { track('phone_click', { link_text: label }); }
+        else if (href.indexOf('linkedin.com/in/') !== -1) { track('linkedin_click', { link_text: label }); }
+        else if (href.indexOf('github.com/roddavinod99') !== -1) { track('github_click', { link_text: label }); }
+        else if (href.indexOf('devstackio.com') !== -1) { track('outbound_click', { link_domain: 'devstackio.com', link_text: label }); }
+      });
+    })();
   </script>
 
 </body>

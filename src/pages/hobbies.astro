@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const dateModified = new Date().toISOString();
+---
+
+<BaseLayout
+  title="Hobbies - Vinod Kumar Rodda"
+  description="Hobbies and interests of Vinod Kumar Rodda, Quality Analyst. Football, running, anime, and manga - balance off the QA desk."
+  canonicalPath="/hobbies.html"
+  pageKind="subpage"
+  dateModified={dateModified}
+>
+  <!-- Skip link targeting #main (BaseLayout <main id="main">) -->
+  <a id="skip-target" href="#main" class="skip-link">Skip to main content</a>
+
+  <section class="section" aria-labelledby="hobbies-title">
+    <span class="eyebrow">Beyond work</span>
+    <h1 id="hobbies-title">Hobbies &amp; interests</h1>
+    <p class="lede">
+      Off the QA desk - movement, matches, and stories. Balance makes better
+      analysis.
+    </p>
+    <div class="grid-4">
+      <div class="card hobby">
+        <div class="emoji">
+          <Icon name="trophy" size={32} />
+        </div>
+        <h2>Football</h2>
+        <p>Playing and watching - stamina, positioning, team spirit.</p>
+      </div>
+      <div class="card hobby">
+        <div class="emoji">
+          <Icon name="footprints" size={32} />
+        </div>
+        <h2>Running</h2>
+        <p>Morning and evening runs for fitness and clear-headed RCA.</p>
+      </div>
+      <div class="card hobby">
+        <div class="emoji">
+          <Icon name="tv" size={32} />
+        </div>
+        <h2>Anime</h2>
+        <p>A creative medium that sharpens perspective and empathy.</p>
+      </div>
+      <div class="card hobby">
+        <div class="emoji">
+          <Icon name="book-open" size={32} />
+        </div>
+        <h2>Manga</h2>
+        <p>Storytelling plus visual art - structure meets imagination.</p>
+      </div>
+    </div>
+    <div class="card fun-fact">
+      <h2>Fun fact</h2>
+      <p>
+        Field, road, or page - I bring the same eye for patterns from audits to
+        everything I enjoy.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,19 +1,77 @@
-# Local AI assistant tooling (machine-specific, not part of the site)
+# =============================================================================
+# Local AI assistant tooling (machine-specific, never part of the site build)
+# =============================================================================
 .agents/
+.opencode/
+.superpowers/
 opencode.json
 
+# Reference / policy copies kept out of the repository
+ai-resources.yaml
+
+# =============================================================================
+# Astro / Node build artefacts
+# =============================================================================
+node_modules/
+dist/
+.astro/
+.output/
+*.tsbuildinfo
+npm-debug.log*
+
+# =============================================================================
+# Test & audit artefacts (Playwright, axe-core, Lighthouse)
+# =============================================================================
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+.playwright-mcp/
+.lighthouseci/
+coverage/
+*.lcov
+
+# =============================================================================
+# Environment / secrets
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.local
+
+# =============================================================================
+# Logs & debug output
+# =============================================================================
+*.log
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =============================================================================
+# Editor / IDE artefacts
+# =============================================================================
+.vscode/
+.idea/
+.project
+.settings/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+
+# =============================================================================
+# OS artefacts
+# =============================================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
+
+# =============================================================================
 # Downloaded bundles and archives
+# =============================================================================
 *.zip
 *.7z
 *.tar.gz
-
-# OS artefacts
-Thumbs.db
-Desktop.ini
-.DS_Store
-
-# Editor / IDE artefacts
-.vscode/
-.idea/
-*.swp
-*~
+*.tgz

@@ -1,0 +1,56 @@
+---
+import { person } from '../data/person';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const dateModified = new Date().toISOString();
+---
+
+<BaseLayout
+  title="Privacy - Vinod Kumar Rodda"
+  description="Privacy notice for the Vinod Kumar Rodda portfolio. GA4 cookies, data use, and contact for removal requests."
+  canonicalPath="/privacy.html"
+  pageKind="subpage"
+  noindex
+  dateModified={dateModified}
+>
+  <!-- Skip link targeting #main (BaseLayout <main id="main">) -->
+  <a id="skip-target" href="#main" class="skip-link">Skip to main content</a>
+
+  <section class="section" aria-labelledby="privacy-title">
+    <span class="eyebrow">Privacy</span>
+    <h1 id="privacy-title">Privacy notice</h1>
+    <p class="lede">
+      This notice explains how visitor data is handled on this portfolio site.
+    </p>
+
+    <h2>Cookies and analytics</h2>
+    <p>
+      This site uses Google Analytics 4 (GA4) to measure aggregate visits. GA4
+      sets first-party cookies, including the <code>_ga</code> cookie and
+      <code>_ga_*</code> cookies, to distinguish unique users and estimate
+      overall traffic. No advertising cookies are set, and no advertising or
+      remarketing is run on this site.
+    </p>
+
+    <h2>Use of data</h2>
+    <p>
+      Analytics data is used only for aggregate visit counts and to understand
+      how visitors move through the site. Your personal data is not sold to any
+      third party, and no personal data is shared for advertising purposes.
+    </p>
+
+    <h2>Data retention</h2>
+    <p>
+      GA4 data is retained according to Google Analytics default retention
+      settings. Aggregate metrics are retained to support long-term trend
+      review; individual user data is subject to GA4's default expiry.
+    </p>
+
+    <h2>Contact for removal questions</h2>
+    <p>
+      If you have questions about this notice or would like to request removal
+      of your data, contact{' '}
+      <a href={`mailto:${person.email}`}>{person.email}</a>.
+    </p>
+  </section>
+</BaseLayout>

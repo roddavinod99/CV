@@ -1,0 +1,46 @@
+/* -------------------------------------------------
+   Design tokens — personal portfolio
+   Light mode by default; [data-theme='dark'] overrides below.
+   Palette: #27374D navy | #526D82 slate | #9DB2BF muted | #DDE6ED mist
+   Ported from archive/pre-rebuild-2026-12-17 style.css (Phase-1+2).
+-------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --navy: #27374D;
+  --navy-deep: #1d2a3b;
+  --slate: #526D82;
+  --slate-dark: #41586a;
+  --muted: #9DB2BF;
+  --mist: #DDE6ED;
+  --mist-soft: #eef3f7;
+  --white: #ffffff;
+  --ink: #22303f;
+  --body-text: #43566a;
+  --line: #c6d4de;
+
+  /* Radius / shadow */
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 30px rgba(39, 55, 77, 0.10);
+  --shadow-lg: 0 20px 50px rgba(39, 55, 77, 0.16);
+
+  /* Fonts */
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Dark backgrounds: #1d2a3b (page surface) / #27374D (header, --navy) */
+  --mist-soft: #1d2a3b;
+
+  /* Text on dark surfaces — every text/background pair verified >= 4.5:1
+     against #1d2a3b / #22303f / #27374D (see task-4 report). */
+  --body-text: #DDE6ED;
+  --muted: #C4D3DF;
+  --ink: #C4D3DF;
+}

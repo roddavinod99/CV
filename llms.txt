@@ -1,0 +1,33 @@
+# Vinod Kumar Rodda - Quality Analyst Portfolio
+
+> Portfolio of Vinod Kumar Rodda, Quality Analyst specialising in call quality auditing, root cause analysis (RCA), agent coaching, and process improvement. 3+ years of experience in BPO contact centres, based in Hyderabad, India.
+
+## Key facts
+
+- Quality Analyst at Essencea Infoserv, Hyderabad (Call Quality Analyst, Jan 2023 - Feb 2026; previously Customer Care Professional, Aug 2022 - Jan 2023)
+- 30+ call audits per day at 95%+ audit accuracy; 25+ agents coached
+- Built a real-time KPI dashboard in Microsoft Excel and Google Sheets that cut manual reporting by 60%
+- Tools and methods: Ameyo call monitoring, quality audit frameworks, call calibration, RCA, CSAT/AHT/FCR/QA scorecard metrics
+- Education: B.Tech in Computer Science and Engineering, Malla Reddy College of Engineering, Hyderabad (2017-2021, course incomplete)
+- Languages: English (fluent), Hindi (fluent), Telugu (native)
+- Hobbies: football, running, anime, manga
+
+## Pages
+
+- [Portfolio](https://roddavinod99.github.io/CV/): experience, achievements, audit method, skills, education, and contact
+- [Resume](https://roddavinod99.github.io/CV/resume.html): printable resume document
+- [Resume PDF](https://roddavinod99.github.io/CV/Vinod_Kumar_Rodda_Quality_Analyst_Resume.pdf): downloadable resume (PDF)
+- [Contact](https://roddavinod99.github.io/CV/contact.html): email, phone, and social profiles
+- [Hobbies](https://roddavinod99.github.io/CV/hobbies.html): hobbies and interests
+
+## Contact
+
+- Email: roddavinod99@gmail.com
+- Phone: +91-8897325746
+- LinkedIn: https://www.linkedin.com/in/vinodkumarrodda/
+- GitHub: https://github.com/roddavinod99
+
+## Other websites by Vinod Kumar Rodda
+
+- [DevStackIO](https://www.devstackio.com/): blog on developer tools, AI, cloud and DevOps
+- [DevStackIO Tools](https://tools.devstackio.com/): 172 free client-side developer tools
