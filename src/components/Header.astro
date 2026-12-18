@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import ShareMenu from './ShareMenu.astro';
 import { site } from '../data/site';
 import { withBase } from '../lib/urls';
@@ -49,14 +48,11 @@ function isActive(href: string): boolean {
       <ShareMenu label="Share" />
     </nav>
 
-    <button
-      type="button"
-      id="theme-toggle"
-      aria-label="Toggle colour theme"
-      aria-pressed="false"
-    >
-      <Icon name="sun" size={18} />
-      <Icon name="moon" size={18} />
+    <button type="button" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+      </svg>
+      Search
     </button>
   </div>
 </header>

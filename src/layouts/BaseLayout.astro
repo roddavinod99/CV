@@ -2,6 +2,10 @@
 import SeoHead from '../components/SeoHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ThemeSwitcher from '../components/ThemeSwitcher.astro';
+import SearchOverlay from '../components/SearchOverlay.astro';
+import { palettes } from '../lib/palette';
+import { withBase } from '../lib/urls';
 import { ClientRouter } from 'astro:transitions';
 
 // Project stylesheets — bundled by Astro and injected into every page.
@@ -21,6 +25,8 @@ interface Props {
 }
 
 const { title, description, canonicalPath, ...seoProps } = Astro.props;
+const dark = Object.keys(palettes.dark);
+const light = Object.keys(palettes.light);
 ---
 
 <html lang="en">
@@ -30,21 +36,29 @@ const { title, description, canonicalPath, ...seoProps } = Astro.props;
     canonicalPath={canonicalPath}
     {...seoProps}
   >
-    <!-- Pre-paint theme script: reads localStorage['theme'] else prefers-color-scheme,
-         sets document.documentElement.dataset.theme before paint.
-         NOTE: in Astro any attribute other than `src` on <script> implies
-         `is:inline`, so this script is plain JS — no TypeScript annotations. -->
-    <script slot="head">
-      (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = stored || (prefersDark ? 'dark' : 'light');
-          document.documentElement.dataset.theme = theme;
-        } catch (e) {
-          // No-op if localStorage is unavailable.
-        }
-      })();
+    <link slot="head" rel="stylesheet" href={withBase('css/palette.css')} />
+    <script slot="head" is:inline define:vars={{ dark, light }}>
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      let saved;
+      try {
+        saved = localStorage.getItem('site-palette') || `brand-${localStorage.getItem('theme')}`;
+      } catch {}
+      if (!dark.includes(saved) && !light.includes(saved)) saved = null;
+      function apply() {
+        const root = document.documentElement;
+        const value = saved || (system.matches ? 'brand-dark' : 'brand-light');
+        root.dataset.palette = value;
+        root.style.colorScheme = dark.includes(value) ? 'dark' : 'light';
+      }
+      apply();
+      document.addEventListener('astro:after-swap', apply);
+      document.addEventListener('palette-commit', event => {
+        saved = event.detail;
+        apply();
+      });
+      system.addEventListener('change', () => {
+        if (!saved && !document.querySelector('#theme-overlay[open]')) apply();
+      });
     </script>
 
     <!-- Google tag (gtag.js) -->
@@ -62,15 +76,17 @@ const { title, description, canonicalPath, ...seoProps } = Astro.props;
       })();
     </script>
 
-    <ClientRouter fallback="swap" />
+    <ClientRouter slot="head" fallback="swap" />
   </SeoHead>
 
   <body>
     <Header />
-    <main id="main" tabindex="-1">
+    <main id="main" tabindex="-1" data-pagefind-body={canonicalPath !== '/404.html' ? '' : undefined}>
       <slot />
     </main>
     <Footer />
+    <ThemeSwitcher />
+    <SearchOverlay />
     <span id="announcer" class="sr-only" role="status" aria-live="polite"></span>
     <script type="module">import '../scripts/site.ts';</script>
   </body>

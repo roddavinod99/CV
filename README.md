@@ -5,8 +5,7 @@ auditing, RCA, process improvement).
 
 Live site: **https://roddavinod99.github.io/CV/** (GitHub Pages)
 
-Built with [Astro](https://astro.build) as a static site: no runtime framework,
-no client-side data fetching, and a JavaScript payload of one small module.
+Built with [Astro](https://astro.build) as a static site with local Pagefind search.
 
 ---
 
@@ -14,6 +13,7 @@ no client-side data fetching, and a JavaScript payload of one small module.
 
 ```bash
 npm ci          # install exact dependency versions
+npm run build   # create the search index; repeat after changing content
 npm run dev     # http://localhost:4321/CV/
 ```
 
@@ -43,7 +43,7 @@ src/
   layouts/      BaseLayout — head, theme, GA4, view transitions
   components/   SeoHead, Header, Footer, ShareMenu, Icon
   pages/        one file per route (+ robots.txt, llms.txt, sitemap.xml endpoints)
-  scripts/      site.ts — analytics events, theme toggle, scroll-spy
+  scripts/      site.ts — analytics events, clipboard actions, scroll-spy
   styles/       design tokens, base, components, utilities
   icons/        inline Lucide SVG paths (no CDN runtime)
 public/         static assets copied verbatim (images, manifest, resume PDF)
@@ -82,9 +82,15 @@ scripts/        link checker, Lighthouse budget runner, screenshot generator
 ## Design
 
 - Palette: `#27374D` navy · `#526D82` slate · `#9DB2BF` muted · `#DDE6ED` mist
-- Type: Sora (headings) + Inter (body) via Google Fonts
-- Light and dark themes, both driven by CSS custom properties in
-  `src/styles/tokens.css`; the active theme is applied before first paint
+- Type: Sora headings, Inter body text and JetBrains Mono controls via Google Fonts.
+- Brand Light and Brand Dark follow the system preference until you choose a palette.
+  The bottom-left button opens 32 more color schemes inspired by
+  [Astro Palette](https://github.com/joshruggles/astro-palette#license).
+  Type to filter, preview with ↑/↓, save with Enter or cancel with Escape.
+  Color values live in `public/css/palette.css`, brand and shared roles in
+  `src/styles/tokens.css`, and names in `src/lib/palette.ts`.
+- Open Search with Ctrl/Cmd+K. Use ↑ at the empty prompt to recall chosen searches.
+  The development server uses the last index built in `dist/pagefind/`.
 - Inline Lucide icons, `prefers-reduced-motion` respected, print stylesheet
   included, skip link and visible focus rings for keyboard users
 

@@ -1,0 +1,162 @@
+---
+import { palettes } from '../lib/palette';
+---
+<portfolio-palette>
+  <button id="theme-hint" type="button" aria-haspopup="dialog" aria-controls="theme-overlay">
+    <span class="sr-only">Change palette: </span><span id="palette-name">Brand Light</span>
+  </button>
+  <dialog id="theme-overlay" aria-label="Choose a palette">
+    <form method="dialog">
+      <label for="theme-input" aria-hidden="true">$</label>
+      <input id="theme-input" autofocus role="combobox" aria-label="Filter palettes" aria-expanded="true"
+        aria-controls="palette-list" autocomplete="off" spellcheck="false" placeholder="Filter palettes" />
+      <button type="submit" aria-label="Cancel preview">Esc</button>
+    </form>
+    <div id="palette-list" role="listbox" aria-label="Palettes">
+      {Object.entries(palettes).map(([scheme, group]) => (
+        <div role="group" aria-label={scheme}>
+          <div class="group-title" aria-hidden="true">{scheme}</div>
+          {Object.entries(group).map(([value, name]) => (
+            <button type="button" id={`choice-${value}`} role="option" tabindex="-1"
+              aria-selected="false" value={value} data-scheme={scheme}>{name}</button>
+          ))}
+        </div>
+      ))}
+    </div>
+    <p role="status" hidden>No matching palettes</p>
+    <div class="help">↑ ↓ Preview · Enter to save</div>
+  </dialog>
+</portfolio-palette>
+
+<script>
+  class PortfolioPalette extends HTMLElement {
+    private observer?: MutationObserver;
+
+    connectedCallback() {
+      const root = document.documentElement;
+      const trigger = this.querySelector<HTMLButtonElement>('#theme-hint')!;
+      const label = this.querySelector('#palette-name')!;
+      const dialog = this.querySelector('dialog')!;
+      const filter = this.querySelector('input')!;
+      const empty = this.querySelector<HTMLElement>('[role=status]')!;
+      const options = Array.from(this.querySelectorAll<HTMLButtonElement>('[role=option]'));
+      const current = () => options.find(item => item.value === root.dataset.palette)!;
+      let original: HTMLButtonElement;
+      let active: HTMLButtonElement | undefined;
+
+      function syncLabel() {
+        label.textContent = current()?.textContent ?? 'Brand Light';
+        const color = getComputedStyle(root).getPropertyValue('--banner').trim();
+        if (color) document.querySelector('meta[name=theme-color]')?.setAttribute('content', color);
+      }
+      this.observer = new MutationObserver(syncLabel);
+      this.observer.observe(root, { attributeFilter: ['data-palette'] });
+      syncLabel();
+
+      function preview(item?: HTMLButtonElement) {
+        active?.setAttribute('aria-selected', 'false');
+        active = item;
+        const choice = item ?? original;
+        root.dataset.palette = choice.value;
+        root.style.colorScheme = choice.dataset.scheme!;
+        filter.removeAttribute('aria-activedescendant');
+        if (!item) return;
+        item.setAttribute('aria-selected', 'true');
+        filter.setAttribute('aria-activedescendant', item.id);
+        item.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
+
+      function narrow() {
+        const query = filter.value.trim().toLowerCase();
+        for (const item of options) item.hidden = !item.textContent?.toLowerCase().includes(query);
+        for (const group of dialog.querySelectorAll<HTMLElement>('[role=group]')) {
+          group.hidden = !group.querySelector('button:not([hidden])');
+        }
+        const first = options.find(item => !item.hidden);
+        empty.hidden = !!first;
+        preview(active && !active.hidden ? active : first);
+      }
+
+      function save(item: HTMLButtonElement) {
+        original = item;
+        try { localStorage.setItem('site-palette', item.value); } catch { /* Session only. */ }
+        document.dispatchEvent(new CustomEvent('palette-commit', { detail: item.value }));
+        dialog.close();
+      }
+
+      trigger.onclick = () => {
+        original = current();
+        active?.setAttribute('aria-selected', 'false');
+        active = original;
+        filter.value = '';
+        dialog.showModal();
+        narrow();
+      };
+      dialog.onclose = () => preview(original);
+      dialog.onclick = event => {
+        if (event.target === dialog) dialog.close();
+      };
+      filter.oninput = narrow;
+      filter.onkeydown = event => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          if (active) save(active);
+        } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+          event.preventDefault();
+          if (!active) return;
+          const matches = options.filter(item => !item.hidden);
+          const index = matches.indexOf(active) + (event.key === 'ArrowUp' ? -1 : 1);
+          if (matches[index]) preview(matches[index]);
+        }
+      };
+      for (const item of options) {
+        item.onclick = () => save(item);
+        item.onpointermove = event => {
+          if (event.pointerType === 'mouse' && active !== item) preview(item);
+        };
+      }
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+  }
+  customElements.define('portfolio-palette', PortfolioPalette);
+</script>
+
+<style>
+  button, input { background: transparent; font: inherit; color: inherit; border: 0; }
+  button { cursor: pointer; padding: .5rem; }
+  #theme-hint, dialog {
+    font: 600 .84rem/1.5 var(--mono);
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-lg);
+  }
+  #theme-hint {
+    position: fixed; z-index: 31; left: 1rem; bottom: max(1rem, env(safe-area-inset-bottom));
+    min-height: 44px; border-radius: 2rem; padding-inline: 1rem;
+  }
+  #theme-hint::before {
+    content: ''; display: inline-block; width: .65rem; height: .65rem; border-radius: 50%;
+    background: var(--accent); box-shadow: .32rem 0 var(--ink); margin-right: .85rem;
+  }
+  #theme-hint:hover { border-color: var(--accent); }
+  dialog {
+    margin: auto; width: min(29rem, 92vw); border: 2px solid var(--accent); border-radius: .5rem;
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 38%); }
+  form { display: flex; align-items: center; gap: .8rem; padding: .65rem 1rem; border-bottom: 1px solid var(--line); }
+  label { color: var(--detail); font-size: 1.2rem; }
+  input { flex: 1; min-width: 0; font-size: 1rem; padding: .25rem; }
+  #palette-list { max-height: 56dvh; overflow: auto; overscroll-behavior: contain; }
+  .group-title, .help, p { padding: .65rem 1rem; color: var(--detail); }
+  .group-title { text-transform: capitalize; background: var(--bg-elevated); }
+  .help { border-top: 1px solid var(--line); font-size: .78rem; }
+  [role=option] { text-align: left; width: 100%; min-height: 44px; padding-inline: 1rem; }
+  [role=option]::before { content: '  '; white-space: pre; }
+  [aria-selected=true] { background: var(--term-active-bg); box-shadow: inset 3px 0 var(--accent); }
+  [aria-selected=true]::before { content: '> '; }
+  @media print { portfolio-palette { display: none; } }
+</style>

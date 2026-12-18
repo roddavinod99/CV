@@ -5,12 +5,18 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-bottom: 5rem; background: var(--bg); }
+html:has(dialog[open]) { overflow: hidden; }
+body { overflow-wrap: anywhere; }
+code, kbd, pre, samp, .eyebrow, .hero-badge, .period, .stat b { font-family: var(--mono); }
+::selection { background: var(--detail); color: var(--bg); }
+button { font: inherit; }
+main a:not(.btn):hover { text-decoration: underline; text-underline-offset: .22em; }
 
 body {
   font-family: var(--font-body);
-  color: var(--body-text);
-  background: var(--mist-soft);
+  color: var(--copy);
+  background: var(--bg);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -35,8 +41,8 @@ img { max-width: 100%; display: block; }
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--mist);
-  color: var(--navy);
+  background: var(--tint);
+  color: var(--ink);
   font-weight: 700;
   padding: 0.7rem 1.2rem;
   border-radius: 0 0 12px 12px;
@@ -46,34 +52,26 @@ img { max-width: 100%; display: block; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
 
-/* Popover panel: fixed positioning, anchored via CSS anchor positioning where
-   supported, with the existing absolute fallback inside a position:relative
-   wrapper. */
+/* Share options render in the browser's top layer. */
 [popover] {
   position: fixed;
-  inset: auto;
+  inset: 0;
+  margin: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  padding: .75rem;
+  box-shadow: var(--shadow-lg);
 }
+[popover]:popover-open { display: grid; }
+[popover] :is(a, button) {
+  padding: .6rem 1.2rem; background: transparent; color: inherit;
+  text-align: left; cursor: pointer; border: none; min-height: 44px;
+}
+[popover] :is(a, button):hover { background: var(--tint); }
 
-/* Focus visibility (slate-dark on light = 7.42:1; mist on dark surfaces) */
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--slate-dark);
-  outline-offset: 2px;
-}
-[data-theme='dark'] a:focus-visible,
-[data-theme='dark'] button:focus-visible,
-[data-theme='dark'] summary:focus-visible {
-  outline-color: var(--mist);
-}
-
-.site-header a:focus-visible,
-.hero a:focus-visible,
-.hero summary:focus-visible,
-.info-card a:focus-visible,
-footer a:focus-visible {
-  outline-color: var(--mist);
-}
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -87,17 +85,17 @@ footer a:focus-visible {
   .form-card, .footer-inner div:last-child { display: none !important; }
   .hero { background: none; }
   .hero-inner { grid-template-columns: 1fr; padding: 0 0 1rem; }
-  .hero h1 { color: var(--navy); font-size: 2rem; }
-  .hero h1 .accent { color: var(--slate); }
-  .hero-role, .hero-desc { color: var(--body-text); }
-  .hero-badge { background: none; border-color: var(--line); color: var(--slate); }
+  .hero h1 { color: var(--ink); font-size: 2rem; }
+  .hero h1 .accent { color: var(--detail); }
+  .hero-role, .hero-desc { color: var(--copy); }
+  .hero-badge { background: none; border-color: var(--line); color: var(--detail); }
   .profile-card { box-shadow: none; border: 1px solid var(--line); }
   .stats { margin-top: 1rem; }
   .section { padding-top: 1.5rem; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
   .process-grid { grid-template-columns: 1fr; }
   .card, .timeline-card, .info-card { break-inside: avoid; box-shadow: none; }
-  footer { background: none; color: var(--body-text); margin-top: 1.5rem; }
+  footer { background: none; color: var(--copy); margin-top: 1.5rem; }
   .footer-bottom { border-top: 1px solid var(--line); }
   a { text-decoration: none; }
 }

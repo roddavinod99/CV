@@ -8,16 +8,34 @@
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
 
 /* Utilities replacing former inline styles */
-.btn-hero-ghost { background: transparent; color: #fff; border-color: rgba(221, 230, 237, 0.4); }
+.btn-hero-ghost { background: transparent; color: var(--on-banner); border-color: var(--banner-line); }
 .mt-card { margin-top: 1.2rem; }
 .card-link { margin-top: 0.8rem; }
 .fun-fact { margin-top: 1.2rem; text-align: center; }
+
+@media (max-width: 900px) {
+  .grid-3, .grid-4, .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-inner, .process-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .profile-card { max-width: 30rem; width: 100%; justify-self: center; }
+  .profile-photo { width: min(100%, 220px); height: auto; aspect-ratio: 1; }
+}
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .hero-inner { padding-top: 2rem; }
+  .section { padding-top: 3rem; }
+  .stat { padding: 1rem .4rem; }
+  .stat b { font-size: 1.2rem; }
+  .info-card, .form-card, .timeline-card { padding: 1rem; }
+  .info-row > * { min-width: 0; }
+  .info-row a { line-height: 1.4; }
+  .brand-mark { display: none; }
+}
 
 /* 404 */
 .not-found-code {
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 10vw, 6rem);
-  color: var(--navy);
+  color: var(--ink);
   line-height: 1;
   letter-spacing: -0.02em;
   margin-bottom: 0.5rem;

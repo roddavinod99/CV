@@ -1,46 +1,78 @@
-/* -------------------------------------------------
-   Design tokens — personal portfolio
-   Light mode by default; [data-theme='dark'] overrides below.
-   Palette: #27374D navy | #526D82 slate | #9DB2BF muted | #DDE6ED mist
-   Ported from archive/pre-rebuild-2026-12-17 style.css (Phase-1+2).
--------------------------------------------------- */
-
 :root {
-  color-scheme: light;
-
-  /* Colour */
-  --navy: #27374D;
-  --navy-deep: #1d2a3b;
-  --slate: #526D82;
-  --slate-dark: #41586a;
-  --muted: #9DB2BF;
-  --mist: #DDE6ED;
-  --mist-soft: #eef3f7;
-  --white: #ffffff;
-  --ink: #22303f;
-  --body-text: #43566a;
-  --line: #c6d4de;
-
-  /* Radius / shadow */
-  --radius: 18px;
-  --radius-sm: 12px;
-  --shadow: 0 10px 30px rgba(39, 55, 77, 0.10);
-  --shadow-lg: 0 20px 50px rgba(39, 55, 77, 0.16);
-
-  /* Fonts */
   --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 30px color-mix(in srgb, var(--ink) 7%, transparent);
+  --shadow-lg: 0 20px 50px color-mix(in srgb, var(--ink) 10%, transparent);
+  --copy: color-mix(in srgb, var(--ink-soft) 60%, var(--ink));
+  --detail: color-mix(in srgb, var(--accent) 40%, var(--ink));
+  --tint: var(--term-active-bg);
+  --banner: var(--bg-elevated);
+  --banner-end: var(--bg);
+  --footer: var(--banner);
+  --on-banner: var(--ink);
+  --banner-soft: var(--copy);
+  --banner-line: color-mix(in srgb, var(--on-banner) 30%, transparent);
+  --wash: color-mix(in srgb, var(--on-banner) 12%, transparent);
+  --astro-code-color-text: var(--ink);
+  --astro-code-color-background: var(--bg-elevated);
+  --astro-code-token-constant: var(--detail);
+  --astro-code-token-string: var(--green);
+  --astro-code-token-comment: var(--copy);
+  --astro-code-token-keyword: var(--detail);
+  --astro-code-token-parameter: var(--ink);
+  --astro-code-token-function: var(--detail);
+  --astro-code-token-string-expression: var(--green);
+  --astro-code-token-punctuation: var(--copy);
+  --astro-code-token-link: var(--detail);
 }
 
-[data-theme='dark'] {
-  color-scheme: dark;
+/* The original portfolio is also the fallback when scripting is disabled. */
+:root:not([data-palette]), [data-palette^="brand-"] {
+  --bg: #eef3f7;
+  --bg-elevated: #fff;
+  --ink: #27374d;
+  --ink-soft: #43566a;
+  --copy: var(--ink-soft);
+  --muted: #526d82;
+  --line: #c6d4de;
+  --line-strong: #9db2bf;
+  --accent: #526d82;
+  --detail: #41586a;
+  --term-active-bg: #dde6ed;
+  --banner: #27374d;
+  --banner-end: #31445e;
+  --footer: #1d2a3b;
+  --on-banner: #fff;
+  --banner-soft: #dde6ed;
+  --green: #7ee2a8;
+}
 
-  /* Dark backgrounds: #1d2a3b (page surface) / #27374D (header, --navy) */
-  --mist-soft: #1d2a3b;
+:root[data-palette="brand-dark"] {
+  --bg: #1d2a3b;
+  --bg-elevated: #22303f;
+  --ink: #f5f9fc;
+  --ink-soft: #dde6ed;
+  --muted: #c4d3df;
+  --line: #41586a;
+  --line-strong: #526d82;
+  --accent: #a4d7ff;
+  --detail: #c4d3df;
+  --term-active-bg: #34475b;
+}
 
-  /* Text on dark surfaces — every text/background pair verified >= 4.5:1
-     against #1d2a3b / #22303f / #27374D (see task-4 report). */
-  --body-text: #DDE6ED;
-  --muted: #C4D3DF;
-  --ink: #C4D3DF;
+@media print {
+  :root[data-palette] {
+    color-scheme: light !important;
+    --bg: white;
+    --bg-elevated: white;
+    --ink: black;
+    --copy: black;
+    --detail: black;
+    --banner-soft: black;
+    --on-banner: black;
+    --banner: white;
+  }
 }

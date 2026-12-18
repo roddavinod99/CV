@@ -202,47 +202,11 @@ document.addEventListener('click', (event: MouseEvent) => {
 });
 
 // ------------------------------------------------------------------
-// (e) Theme toggle flip + persist
-// ------------------------------------------------------------------
-(function initThemeToggle(): void {
-  const toggle = document.getElementById(
-    'theme-toggle',
-  ) as HTMLButtonElement | null;
-  if (!toggle) return;
+// Only committed choices count as changes; keyboard previews stay local.
+document.addEventListener('palette-commit', event => {
+  track('theme_toggle', { theme: (event as CustomEvent<string>).detail });
+});
 
-  const root = document.documentElement;
-  const svgs = toggle.querySelectorAll('svg');
-  const sun = svgs[0];
-  const moon = svgs[1];
-
-  function setHidden(el: SVGElement | undefined, hidden: boolean): void {
-    if (!el) return;
-    if (hidden) el.setAttribute('hidden', '');
-    else el.removeAttribute('hidden');
-  }
-
-  function setTheme(theme: 'light' | 'dark'): void {
-    if (!toggle) return;
-    root.dataset.theme = theme;
-    localStorage.setItem('theme', theme);
-    toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-    setHidden(sun, theme === 'dark');
-    setHidden(moon, theme === 'light');
-  }
-
-  const stored = localStorage.getItem('theme') as 'light' | 'dark' | null;
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initial = stored ?? (prefersDark ? 'dark' : 'light');
-  setTheme(initial);
-
-  toggle.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    track('theme_toggle', { theme: next });
-  });
-})();
-
-// ------------------------------------------------------------------
 // (f) IntersectionObserver active-section nav (index only)
 // ------------------------------------------------------------------
 (function initActiveSectionNav(): void {

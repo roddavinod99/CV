@@ -1,0 +1,231 @@
+<dialog id="search-overlay" aria-label="Search site" data-pagefind-ignore>
+  <div class="search-row">
+    <input type="text" role="combobox" aria-label="Search site" placeholder="Search site…"
+      aria-controls="search-results" aria-expanded="false" aria-autocomplete="list"
+      autocomplete="off" enterkeyhint="search" maxlength="150" autofocus />
+    <button type="button" aria-label="Close search">Esc</button>
+  </div>
+  <p role="status"></p>
+  <ul id="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  <template>
+    <li role="option" aria-selected="false"><strong></strong><span></span></li>
+  </template>
+</dialog>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+  import { withBase } from '../lib/urls';
+
+  type Hit = { url: string; meta: { title?: string }; plain_excerpt: string };
+  type Index = {
+    search(term: string): Promise<{ results: { data(): Promise<Hit> }[] }>;
+  };
+
+  const historyKey = 'CV:search-history';
+  let recent: string[] = [];
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(historyKey) ?? '[]');
+    if (Array.isArray(saved)) {
+      recent = saved.filter(term => typeof term === 'string' && term.trim() && term.length <= 150)
+        .slice(0, 20);
+    }
+  } catch {
+    // Blocked storage or invalid data: start with in-memory history.
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const dialog = document.querySelector<HTMLDialogElement>('#search-overlay');
+    if (dialog) bindSearch(dialog);
+  });
+
+  function bindSearch(dialog: HTMLDialogElement) {
+    const trigger = document.querySelector<HTMLButtonElement>('#search-open');
+    const input = dialog.querySelector('input')!;
+    const status = dialog.querySelector('p')!;
+    const list = dialog.querySelector('ul')!;
+    const template = dialog.querySelector('template')!;
+    let selected = -1;
+    let historyIndex = -1;
+    let revision = 0;
+    let timer: number | undefined;
+
+    function clearResults() {
+      revision++;
+      window.clearTimeout(timer);
+      selected = -1;
+      input.removeAttribute('aria-activedescendant');
+      input.setAttribute('aria-expanded', 'false');
+      list.hidden = true;
+      list.replaceChildren();
+    }
+
+    function select(index: number) {
+      list.children[selected]?.setAttribute('aria-selected', 'false');
+      selected = index;
+      const option = list.children[index];
+      option.setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', option.id);
+      option.scrollIntoView({ block: 'nearest' });
+    }
+
+    function openResult(index: number) {
+      const url = list.children[index]?.getAttribute('data-url');
+      if (!url) return;
+      const term = input.value.trim();
+      recent = [term, ...recent.filter(item => item !== term)].slice(0, 20);
+      try {
+        localStorage.setItem(historyKey, JSON.stringify(recent));
+      } catch {
+        // The current document can still recall searches.
+      }
+      dialog.close();
+      void navigate(url);
+    }
+
+    function describeResults() {
+      const count = list.children.length;
+      const action = historyIndex < 0 ? 'Select' : 'History · → Select results';
+      status.textContent = `${count} ${count === 1 ? 'result' : 'results'} · ↑ ↓ ${action} · Enter Open`;
+    }
+
+    async function search(term: string, request: number) {
+      try {
+        const path = withBase('pagefind/pagefind.js');
+        const index: Index = await import(/* @vite-ignore */ path);
+        const { results } = await index.search(term);
+        if (request !== revision) return;
+        const hits = await Promise.all(results.slice(0, 10).map(result => result.data()));
+        if (request !== revision) return;
+        for (const hit of hits) {
+          const url = new URL(hit.url, location.origin);
+          if (url.origin !== location.origin || !url.pathname.startsWith(withBase('/'))) continue;
+          const option = template.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+          const position = list.children.length;
+          option.id = `search-result-${position}`;
+          option.dataset.url = url.href;
+          option.querySelector('strong')!.textContent = hit.meta.title || url.pathname;
+          option.querySelector('span')!.textContent = hit.plain_excerpt;
+          option.addEventListener('click', () => openResult(position));
+          list.append(option);
+        }
+        const count = list.children.length;
+        if (!count) {
+          status.textContent = 'No results. Try another search.';
+          return;
+        }
+        describeResults();
+        list.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        select(0);
+      } catch {
+        if (request !== revision) return;
+        clearResults();
+        status.textContent = 'Search is unavailable. Reload the page and try again.';
+      }
+    }
+
+    function update() {
+      clearResults();
+      const term = input.value.trim();
+      if (!term) {
+        status.textContent = recent.length ? '↑ Recall recent searches' : 'Type to search this site.';
+        return;
+      }
+      status.textContent = 'Searching…';
+      const request = revision;
+      timer = window.setTimeout(() => search(term, request), 120);
+    }
+
+    function open() {
+      if (dialog.open || document.querySelector('#theme-overlay[open]')) return;
+      historyIndex = -1;
+      input.value = '';
+      update();
+      dialog.showModal();
+      input.focus();
+    }
+
+    function shortcut(event: KeyboardEvent) {
+      if (event.isComposing || event.altKey || !(event.ctrlKey || event.metaKey)
+        || event.key.toLowerCase() !== 'k') return;
+      event.preventDefault();
+      open();
+    }
+
+    input.addEventListener('input', () => {
+      historyIndex = -1;
+      update();
+    });
+    input.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      if (event.key === 'ArrowRight' && historyIndex >= 0) {
+        historyIndex = -1;
+        if (list.children.length) describeResults();
+        return;
+      }
+      const arrow = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+      if (arrow && recent.length && (!input.value || historyIndex >= 0)) {
+        event.preventDefault();
+        const step = event.key === 'ArrowUp' ? 1 : -1;
+        historyIndex = Math.max(-1, Math.min(recent.length - 1, historyIndex + step));
+        input.value = recent[historyIndex] ?? '';
+        update();
+        return;
+      }
+      const count = list.children.length;
+      if (!count) return;
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        openResult(selected);
+      } else if (arrow) {
+        event.preventDefault();
+        select((selected + (event.key === 'ArrowDown' ? 1 : -1) + count) % count);
+      }
+    });
+    trigger?.addEventListener('click', open);
+    dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', clearResults);
+    document.addEventListener('keydown', shortcut);
+    document.addEventListener('astro:before-swap', () => {
+      document.removeEventListener('keydown', shortcut);
+      clearResults();
+      dialog.close();
+    }, { once: true });
+  }
+</script>
+
+<style>
+  dialog {
+    width: min(38rem, 92vw);
+    max-height: 80dvh;
+    margin: 10dvh auto auto;
+    padding: 0;
+    background: var(--bg-elevated);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 55%); }
+  .search-row { display: flex; align-items: center; gap: .75rem; padding: 1rem; }
+  input, button {
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    padding: .65rem;
+    min-height: 44px;
+  }
+  input { flex: 1; min-width: 0; font-size: 1rem; }
+  input:focus, button:focus-visible { outline: 2px solid var(--accent); }
+  button, p { font: .8rem/1.5 var(--mono); }
+  button, li { cursor: pointer; }
+  p { margin: 0; padding: 0 1rem 1rem; color: var(--copy); }
+  ul { list-style: none; padding: 0; margin: 0; overflow: auto; max-height: 48dvh; }
+  li { padding: .875rem 1rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  li:hover, li[aria-selected="true"] { background: var(--bg); }
+  li[aria-selected="true"] { box-shadow: inset 4px 0 var(--accent); }
+  span { display: block; color: var(--copy); font-size: .9rem; }
+</style>

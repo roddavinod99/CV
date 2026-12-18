@@ -34,7 +34,7 @@ test.describe('smoke', () => {
         page.on('request', (req) => {
           if (req.url().includes('lucide.min.js')) lucideRequests.push(req.url());
         });
-        await expect(lucideRequests).toHaveLength(0);
+        expect(lucideRequests).toHaveLength(0);
       });
 
       if (route.path === '') {
@@ -57,19 +57,25 @@ test.describe('smoke', () => {
           await expect(announcer).not.toBeEmpty();
         });
 
-        test('theme toggle flips data-theme', async ({ page }) => {
+        test('palette preview cancels and a committed choice persists', async ({ page }) => {
           await page.goto('');
-          const toggle = page.locator('#theme-toggle');
-          await expect(toggle).toBeVisible();
-          const before = await page.evaluate(() => document.documentElement.dataset.theme);
-          await toggle.click();
-          await page.waitForFunction(
-            (prev: string | undefined) => document.documentElement.dataset.theme !== prev,
-            before,
-          );
-          const after = await page.evaluate(() => document.documentElement.dataset.theme);
-          expect(after).not.toBe(before);
-          await expect(toggle).toHaveAttribute('aria-pressed', after === 'dark' ? 'true' : 'false');
+          const root = page.locator('html');
+          await expect(root).toHaveAttribute('data-palette', 'brand-light');
+          const button = page.locator('#theme-hint');
+          await button.click();
+          await expect(page.getByRole('option')).toHaveCount(34);
+          await page.locator('#theme-input').fill('Tokyo');
+          await expect(root).toHaveAttribute('data-palette', 'tokyo-night');
+          await page.keyboard.press('ArrowDown');
+          await expect(root).toHaveAttribute('data-palette', 'tokyo-night-day');
+          await page.keyboard.press('Escape');
+          await expect(root).toHaveAttribute('data-palette', 'brand-light');
+          await button.click();
+          await page.locator('#theme-input').fill('Dracula');
+          await page.keyboard.press('Enter');
+          await page.reload();
+          await expect(button).toContainText('Dracula');
+          await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(40, 42, 54)');
         });
 
         test('share button opens popover', async ({ page }) => {
@@ -184,16 +190,13 @@ test.describe('smoke', () => {
           await expect(announcer).not.toBeEmpty();
         });
 
-        test('theme toggle flips data-theme', async ({ page }) => {
+        test('system dark default and pointer choice on contact', async ({ page }) => {
+          await page.emulateMedia({ colorScheme: 'dark' });
           await page.goto('contact.html');
-          const toggle = page.locator('#theme-toggle');
-          await expect(toggle).toBeVisible();
-          const before = await page.evaluate(() => document.documentElement.dataset.theme);
-          await toggle.click();
-          await page.waitForFunction(
-            (prev: string | undefined) => document.documentElement.dataset.theme !== prev,
-            before,
-          );
+          await expect(page.locator('html')).toHaveAttribute('data-palette', 'brand-dark');
+          await page.locator('#theme-hint').click();
+          await page.getByRole('option', { name: 'GitHub Light' }).click();
+          await expect(page.locator('html')).toHaveAttribute('data-palette', 'github-light');
         });
 
         test('share button opens popover', async ({ page }) => {

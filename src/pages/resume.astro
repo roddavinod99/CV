@@ -20,7 +20,7 @@ const qrImage = withBase('/Image/qr-portfolio.png');
     /* Print rules ported from archive resume.html */
     .resume { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
     .resume-sheet {
-      background: #fff;
+      background: var(--bg-elevated);
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow);
@@ -28,20 +28,20 @@ const qrImage = withBase('/Image/qr-portfolio.png');
     }
     .resume-head {
       text-align: center;
-      border-bottom: 2px solid var(--navy);
+      border-bottom: 2px solid var(--ink);
       padding-bottom: 1.2rem;
       margin-bottom: 1.5rem;
     }
     .resume-head h1 {
       font-family: var(--font-display);
-      color: var(--navy);
+      color: var(--ink);
       font-size: 1.9rem;
     }
-    .resume-head p { font-size: 0.88rem; color: var(--slate); }
-    .resume-head a { color: var(--slate); font-weight: 600; }
+    .resume-head p { font-size: 0.88rem; color: var(--detail); }
+    .resume-head a { color: var(--detail); font-weight: 600; }
     .resume h2 {
       font-family: var(--font-display);
-      color: var(--navy);
+      color: var(--ink);
       font-size: 1.05rem;
       letter-spacing: 0.06em;
       border-bottom: 1px solid var(--line);
@@ -58,13 +58,13 @@ const qrImage = withBase('/Image/qr-portfolio.png');
       flex-wrap: wrap;
       align-items: baseline;
     }
-    .job-head strong { color: var(--navy); font-size: 0.98rem; }
-    .job-head span { font-size: 0.84rem; color: var(--slate); font-weight: 600; }
+    .job-head strong { color: var(--ink); font-size: 0.98rem; }
+    .job-head span { font-size: 0.84rem; color: var(--detail); font-weight: 600; }
     .job-head-spaced { margin-top: 1rem; }
     .job-sub {
       font-style: italic;
       font-size: 0.88rem;
-      color: var(--slate);
+      color: var(--detail);
       margin-bottom: 0.4rem;
     }
     .resume-actions {
